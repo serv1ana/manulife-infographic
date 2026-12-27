@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b35">
+<title>Infographic Generator</title>
+<style>
+:root{--green:#123b35;--green2:#1d5a4e;--ink:#20332f;--muted:#687873;--line:#dce7e2;--paper:#f5f8f6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:var(--green);color:#fff;padding:19px 22px}
+.head{max-width:1080px;margin:auto;font-size:20px;font-weight:700;letter-spacing:.25px}
+main{max-width:1080px;margin:0 auto;padding:38px 22px 52px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 18px rgba(25,62,51,.045)}
+h2{margin:0;font-size:22px;color:var(--green)}
+.action{display:flex;justify-content:flex-end;margin-top:24px}
+a{display:inline-block;text-decoration:none;background:var(--green);color:#fff;padding:12px 16px;border-radius:9px;font-size:13px;font-weight:700}
+a:hover{background:var(--green2)}
+a.disabled{background:#e7ece9;color:#7a8781;cursor:default}
+@media(max-width:760px){
+ main{padding:24px 16px 36px}
+ .grid{grid-template-columns:1fr;gap:12px}
+ .card{min-height:120px;padding:20px}
+ header{padding:17px 16px}
+ .head{font-size:18px}
+}
+</style>
+</head>
+<body>
+<header><div class="head">INFOGRAPHIC GENERATOR</div></header>
+<main>
+<section class="grid" aria-label="Daftar generator">
+ <article class="card">
+  <h2>MiUHC</h2>
+  <div class="action"><a href="https://serv1ana.github.io/infografis-generator/">Buka generator ↗</a></div>
+ </article>
+ <article class="card">
+  <h2>MDWA</h2>
+  <div class="action"><a class="disabled" aria-disabled="true">Segera hadir</a></div>
+ </article>
+ <article class="card">
+  <h2>MDLA</h2>
+  <div class="action"><a class="disabled" aria-disabled="true">Segera hadir</a></div>
+ </article>
+</section>
+</main>
+</body>
+</html>
