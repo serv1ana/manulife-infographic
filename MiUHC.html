@@ -2,127 +2,265 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MiUHC Infographic Generator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f2">
+<title>MiUHC Infografis</title>
 <style>
-:root{--ink:#172b3a;--muted:#64748b;--line:#dbe5e7;--paper:#fbfaf5;--teal:#dff3ef;--blue:#e5f0fa;--yellow:#fff2cf;--green:#e7f4e8;--accent:#327f78}
-*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-header{padding:24px clamp(16px,4vw,44px);background:linear-gradient(120deg,#e7f4f0,#f8f4e8);border-bottom:1px solid #dce8e3}
-h1{font-size:clamp(23px,3vw,34px);margin:0 0 5px;letter-spacing:-.04em}header p{margin:0;color:#526872}
-main{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:22px;padding:22px clamp(12px,3vw,34px);align-items:start}
-.panel,.preview-shell{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #183a3a0b}
-.panel{padding:18px;max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:16px}
-h2{font-size:17px;margin:0 0 14px}h3{font-size:16px;margin:20px 0 10px;color:#37625e;text-transform:uppercase;letter-spacing:.06em}
-label{display:block;font-size:12px;font-weight:700;color:#536875;margin:0 0 5px}
-input,textarea,select{width:100%;border:1px solid #d7e1e2;border-radius:9px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff;outline:none}
-input:focus,textarea:focus{border-color:#6aa99f;box-shadow:0 0 0 3px #6aa99f20}
-textarea{min-height:65px;resize:vertical}.field{margin-bottom:11px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.item{border:1px solid #e1e9e9;border-radius:12px;padding:12px;margin:10px 0;background:#fcfdfc}
-.item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;font-weight:700;font-size:13px}
-button{border:0;border-radius:10px;padding:10px 13px;font-weight:700;font-size:13px;cursor:pointer}
-.primary{background:#287c73;color:white}.secondary{background:#eaf4f1;color:#28655f}.danger{background:#fff0ee;color:#a3443c;padding:6px 9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.help{font-size:12px;color:var(--muted);margin:7px 0 0}.preview-shell{padding:16px;min-width:0}
-.preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.preview-top strong{font-size:15px}.preview-top span{font-size:12px;color:var(--muted)}
-#preview{background:#fbfaf5;border:1px solid #e8e8dd;border-radius:14px;overflow:auto;text-align:center}
-#art{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
-.status{font-size:12px;color:#47766e;margin-top:9px;min-height:18px}
-@media(max-width:900px){main{grid-template-columns:1fr}.panel{position:static;max-height:none}.preview-shell{order:-1}}
-@media(max-width:520px){.two{grid-template-columns:1fr}}
+:root{--ink:#203743;--muted:#607078;--line:#dfe8e3;--green:#217c70;--paper:#f2f5f3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body{overflow:hidden}
+header{height:68px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+header strong{font-size:18px}header p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+nav{height:52px;display:flex;gap:8px;padding:7px 12px;background:var(--paper)}
+nav button{flex:1;border:1px solid #d7e3dd;border-radius:12px;padding:10px;background:#fff;color:#36534b;font-weight:700}
+nav button.active{background:#267d72;color:white;border-color:#267d72}
+main{height:calc(100dvh - 120px);max-width:1180px;margin:auto;padding:10px;display:flex;gap:14px;min-height:0}
+.pane{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#formPane{width:390px;flex:0 0 390px}
+#previewPane{flex:1;min-width:0}
+.panel{background:#fff;border:1px solid #dfe8e3;border-radius:14px;padding:12px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px}
+h3{font-size:13px;color:#34786f;margin:12px 0 8px}
+.hint{font-size:11px;color:#6a797b;line-height:1.45;margin:0 0 10px}
+.locked-card{background:#fbfcfb;border:1px solid #e3ece8;border-radius:12px;padding:11px;margin:9px 0}
+.cardhead{font-size:13px;font-weight:700;margin-bottom:9px}
+.plan-name{font-weight:700;margin-top:2px}
+label{display:block;font-size:12px;font-weight:700;color:#52656b;margin:0 0 5px}
+input{width:100%;padding:10px 11px;border:1px solid #d6e1dd;border-radius:10px;font:16px -apple-system,BlinkMacSystemFont,sans-serif;color:#203743;background:#fff;min-height:42px}
+.field{margin-bottom:9px}
+.inline-field{display:block;margin-bottom:9px}
+.inline-field .inline-value{min-width:0}
+.fixed-line{font-size:13px;color:#42575c;background:#f1f6f3;border:1px solid #e1ebe5;border-radius:9px;padding:10px 11px;min-height:42px;display:flex;align-items:center}
+.inline-value{display:flex;align-items:center;gap:6px}
+.inline-value .prefix,.inline-value .suffix{font-size:14px;font-weight:600;color:#52656b;white-space:nowrap}
+.inline-value input{min-width:0;flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:700}
+.primary{background:#217c70;color:white}.secondary{background:#e7f2ed;color:#27675e}
+.canvaswrap{background:#fff;border:1px solid #e3e9e4;border-radius:12px;padding:7px;overflow:hidden}
+canvas{display:block;width:100%;height:auto}
+#previewPane .canvaswrap{max-width:760px;margin:0 auto}
+@media(max-width:899px){
+ body{overflow:hidden}
+ header{height:68px}
+ nav{display:flex}
+ main{height:calc(100dvh - 120px);display:block;padding:8px 10px}
+ .pane{height:100%;padding:12px}
+ #formPane,#previewPane{width:100%;display:none}
+ #formPane.active,#previewPane.active{display:block}
+}
+@media(min-width:900px){
+ nav{display:none}
+ main{height:calc(100dvh - 68px)}
+ #formPane{display:block}
+ #previewPane{display:block}
+}
 </style>
 </head>
 <body>
-<header><h1>Infographic Generator</h1><p>Generator infografik manfaat dan perbandingan plan asuransi · Modern pastel</p></header>
+<header><strong>MiUHC · Infographic Generator</strong></header>
+<nav><button id="tabForm" class="active" type="button">1. Isi Data</button><button id="tabPreview" type="button">2. Preview</button></nav>
 <main>
-<section class="panel">
-<h2>Data infografik</h2>
-<p class="help">Identitas produk dan catatan penggunaan sudah ditetapkan sebagai standar dan tidak dapat diubah.</p>
-<h3>Manfaat umum</h3>
-<div id="benefits"></div>
-<button class="secondary" id="addBenefit">＋ Tambah manfaat</button>
-<h3>Pilihan plan</h3>
-<div id="plans"></div>
-<button class="secondary" id="addPlan">＋ Tambah plan</button>
-<div class="actions">
- <button class="primary" id="download">Unduh PNG</button>
- <button class="secondary" id="save">Simpan draft</button>
- <button class="secondary" id="exportJson">Ekspor data</button>
- <button class="secondary" id="importBtn">Impor data</button>
- <input id="importFile" type="file" accept="application/json" hidden>
- <button class="danger" id="reset">Reset contoh</button>
-</div>
-<p class="help">Draft disimpan di browser/perangkat ini. Ekspor data membuat file JSON sebagai cadangan yang bisa diimpor kembali.</p>
-<div class="status" id="status" aria-live="polite"></div>
+<section id="formPane" class="pane active">
+ <div class="panel">
+  <h2>Manfaat umum</h2>
+   <div class="locked-card">
+   <div class="cardhead">Rawat Inap</div>
+   <div class="inline-field"><input id="b0" type="text" value="2 Beds"></div>
+  </div>
+  <div class="locked-card">
+   <div class="cardhead">Pendamping</div>
+   <div class="inline-field"><div class="inline-value"><span class="prefix">Rp</span><input id="b1" class="number" inputmode="numeric" value=""><span class="suffix">rb/hari</span></div></div>
+  </div>
+  <div class="locked-card">
+   <div class="cardhead">Limit Booster</div>
+   <div class="inline-field"><div class="inline-value"><span class="prefix">Rp</span><input id="b2" class="number" inputmode="numeric" value=""><span class="suffix">M seumur hidup (per nasabah)</span></div></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Pilihan plan</h2>
+   <div class="locked-card">
+   <div class="field"><label for="p0-name">Nama plan</label><input id="p0-name" class="plan-name" type="text" value=""></div>
+   <div class="field"><label>PREMI per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p0-premium" class="number" inputmode="numeric" value=""></div></div>
+   <div class="grid2">
+    <div class="field"><label>Limit per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p0-limit" class="number" inputmode="numeric" value=""><span class="suffix">M</span></div></div>
+    <div class="field"><label>Deductible per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p0-deductible" class="number" inputmode="numeric" value=""></div></div>
+   </div>
+  </div>
+  <div class="locked-card">
+   <div class="field"><label for="p1-name">Nama plan</label><input id="p1-name" class="plan-name" type="text" value=""></div>
+   <div class="field"><label>PREMI per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p1-premium" class="number" inputmode="numeric" value=""></div></div>
+   <div class="grid2">
+    <div class="field"><label>Limit per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p1-limit" class="number" inputmode="numeric" value=""><span class="suffix">M</span></div></div>
+    <div class="field"><label>Deductible per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p1-deductible" class="number" inputmode="numeric" value=""><span class="suffix">jt</span></div></div>
+   </div>
+  </div>
+  <div class="locked-card">
+   <div class="field"><label for="p2-name">Nama plan</label><input id="p2-name" class="plan-name" type="text" value=""></div>
+   <div class="field"><label>PREMI per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p2-premium" class="number" inputmode="numeric" value=""></div></div>
+   <div class="grid2">
+    <div class="field"><label>Limit per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p2-limit" class="number" inputmode="numeric" value=""><span class="suffix">M</span></div></div>
+    <div class="field"><label>Deductible per TAHUN</label><div class="inline-value"><span class="prefix">Rp</span><input id="p2-deductible" class="number" inputmode="numeric" value=""><span class="suffix">jt</span></div></div>
+   </div>
+  </div>
+ </div>
+ <div class="panel"><div class="actions"><button class="primary" id="toPreview" type="button">Preview Plan</button><button class="secondary" id="reset" type="button">Kosongkan Data</button></div></div>
 </section>
-<section class="preview-shell">
-<div class="preview-top"><div><strong>Live preview</strong><br><span>Pratinjau berubah otomatis saat data diedit.</span></div><span>Format portrait · PNG resolusi tinggi</span></div>
-<div id="preview"><svg id="art" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pratinjau infografik"></svg></div>
+<section id="previewPane" class="pane">
+ <div class="panel">
+  <div class="canvaswrap"><canvas id="art" width="745" height="830"></canvas></div>
+  <div class="actions" style="margin-top:12px"><button class="primary" id="download" type="button">Unduh PNG</button><button class="secondary" id="editAgain" type="button">Edit data</button></div>
+   </div>
 </section>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-const defaults={
- brand:"MiUHC (Asuransi Kesehatan)",subtitle:" ",benefitTitle:"Manfaat Umum",planTitle:"Pilihan Plan",
- disclaimer:"CATATAN: Infografik ini hanya sebagai sarana presentasi agen kepada calon/nasabah. Seluruh manfaat, premi, limit, dan ketentuan, mengikuti dokumen resmi polis.",
- benefits:[
-  {label:"Rawat Inap",value:"- Beds",icon:"✚"},
-  {label:"No Claim Diskon",value:"10% tahun ke-1; 15% tahun ke-2 dst.",icon:"％"},
-  {label:"Pendamping",value:"Rp -rb/hari",icon:"♡"},
-  {label:"No Claim Bonus",value:"Limit premi +10% (maks. 50%)",icon:"★"},
-  {label:"Limit Booster",value:"Rp - M seumur hidup (per nasabah)",icon:"⬡"}
- ],
- plans:[
-  {name:"-",premium:"Rp -",limit:"Rp -M",deductible:"Rp -"},
-  {name:"-",premium:"Rp -",limit:"Rp -M",deductible:"Rp -"},
-  {name:"-",premium:"Rp -",limit:"Rp -M",deductible:"Rp -"}
- ]
-};
-let data=structuredClone(defaults);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
-function readTop(){} // Identitas dan footer dikunci sebagai standar.
-function renderInputs(){
- $("benefits").innerHTML=data.benefits.map((b,i)=>`<div class="item" data-type="benefit" data-index="${i}"><div class="item-head"><span>Manfaat ${i+1}</span><button class="danger remove">Hapus</button></div><div class="two"><div class="field"><label>Nama manfaat</label><input data-key="label" value="${esc(b.label)}"></div><div class="field"><label>Ikon / simbol</label><input data-key="icon" value="${esc(b.icon)}" maxlength="4"></div></div><div class="field"><label>Detail manfaat</label><input data-key="value" value="${esc(b.value)}"></div></div>`).join("");
- $("plans").innerHTML=data.plans.map((p,i)=>`<div class="item" data-type="plan" data-index="${i}"><div class="item-head"><span>Plan ${i+1}</span><button class="danger remove">Hapus</button></div><div class="field"><label>Nama plan</label><input data-key="name" value="${esc(p.name)}"></div><div class="field"><label>Premi per tahun</label><input data-key="premium" value="${esc(p.premium)}"></div><div class="two"><div class="field"><label>Limit per Tahun</label><input data-key="limit" value="${esc(p.limit)}"></div><div class="field"><label>Deductible</label><input data-key="deductible" value="${esc(p.deductible)}"></div></div></div>`).join("");
+(()=>{
+const $=id=>document.getElementById(id),C=$('art'),ctx=C.getContext('2d');
+const formatNumber=value=>{const digits=String(value??'').replace(/\D/g,'');return digits?Number(digits).toLocaleString('id-ID'):''};
+const raw=id=>String($(id).value||'').replace(/\./g,'').replace(/\D/g,'');
+function attachNumberFormatting(){
+ document.querySelectorAll('input.number').forEach(el=>{
+  el.value=formatNumber(el.value);
+  el.addEventListener('input',()=>{
+   const start=el.selectionStart,old=el.value;
+   const before=old.slice(0,start).replace(/\D/g,'').length;
+   el.value=formatNumber(old);
+   let pos=0,count=0;
+   while(pos<el.value.length&&count<before){if(/\d/.test(el.value[pos]))count++;pos++}
+   el.setSelectionRange(pos,pos);
+   draw();
+  });
+ });
 }
-function text(x,y,str,size=20,weight=500,fill="#18313b",anchor="start"){return `<text x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(str)}</text>`}
-function wrap(str,max){let words=String(str??"").split(/\s+/),lines=[],line="";for(const w of words){if((line+" "+w).trim().length>max&&line){lines.push(line);line=w}else line=(line+" "+w).trim()}if(line)lines.push(line);return lines}
-function render(){
- readTop();
- const W=900, margin=44, cardGap=18, n=Math.max(1,data.plans.length), cols=Math.min(n,4), cardW=(W-2*margin-cardGap*(cols-1))/cols;
- const benefitRows=Math.ceil(data.benefits.length/2), benefitH=Math.max(160,72+benefitRows*62);
- const planTop=225+benefitH, cardH=310, planRows=Math.ceil(n/4), H=planTop+planRows*(cardH+18)+112;
- let s=`<svg xmlns="http://www.w3.org/2000/svg" id="art" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#fbfaf5"/>`;
- s+=`<circle cx="72" cy="65" r="28" fill="#d8eee8"/><path d="M60 65h24M72 53v24" stroke="#287c73" stroke-width="7" stroke-linecap="round"/>`;
- s+=text(120,77,data.brand,43,700,"#152d37")+text(122,113,data.subtitle,22,400,"#536a70");
- s+=`<rect x="${margin}" y="146" width="${W-2*margin}" height="${benefitH}" rx="23" fill="#eaf7f4" stroke="#b9d9d2" stroke-width="2"/><path d="M${margin+23} 146h${W-2*margin-46}a23 23 0 0 1 23 23v43H${margin}v-43a23 23 0 0 1 23-23" fill="#d1eee8"/>`;
- s+=text(W/2,190,data.benefitTitle,27,700,"#173b40","middle");
- data.benefits.forEach((b,i)=>{let col=i%2,row=Math.floor(i/2),x=margin+34+col*390,y=245+row*62;s+=`<circle cx="${x+20}" cy="${y-8}" r="22" fill="#fff" stroke="#b6d8d0" stroke-width="2"/>`;s+=text(x+20,y,b.icon||"•",24,700,"#367c73","middle");s+=text(x+58,y-12,b.label,18,700,"#18313b");wrap(b.value,38).slice(0,2).forEach((ln,j)=>s+=text(x+58,y+12+j*20,ln,16,500,"#435b62"))});
- s+=text(W/2,planTop-28,data.planTitle,28,700,"#18313b","middle");
- const colors=[["#e9f2fa","#b8d0e1"],["#fff4d8","#e7d39a"],["#eaf5e9","#bdd9bd"],["#f0eafb","#d2c3e8"]];
- data.plans.forEach((p,i)=>{let row=Math.floor(i/4),col=i%4,x=margin+col*(cardW+cardGap),y=planTop+row*(cardH+18),c=colors[i%4];s+=`<rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="20" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`;s+=`<rect x="${x+12}" y="${y-18}" width="${cardW-24}" height="42" rx="21" fill="${c[1]}"/>`;s+=text(x+cardW/2,y+10,p.name,18,700,"#18313b","middle");s+=text(x+cardW/2,y+75,"PREMI per TAHUN",12,700,"#62777c","middle");wrap(p.premium,Math.max(15,Math.floor(cardW/9))).slice(0,2).forEach((ln,j)=>s+=text(x+cardW/2,y+105+j*24,ln,23,700,"#18313b","middle"));s+=`<line x1="${x+20}" y1="${y+145}" x2="${x+cardW-20}" y2="${y+145}" stroke="${c[1]}" stroke-width="2"/>`;s+=text(x+22,y+185,"LIMIT per Tahun",12,700,"#62777c");s+=text(x+22,y+213,p.limit,22,700,"#18313b");s+=text(x+22,y+250,"DEDUCTIBLE per Tahun",12,700,"#62777c");s+=text(x+22,y+278,p.deductible,22,700,"#18313b")});
- const footerLines=wrap(data.disclaimer,105);
- footerLines.forEach((line,i)=>{s+=text(margin,H-30-(footerLines.length-1-i)*18,line,14,400,"#64777d")});
- s+="</svg>";
- $("preview").innerHTML=s;
+function get(){
+ const benefits=[
+  {icon:'✚',title:'Rawat Inap',detail:$('b0').value.trim()},
+  {icon:'♡',title:'Pendamping',detail:'Rp '+(raw('b1')||'0')+'rb/hari'},
+  {icon:'⬡',title:'Limit Booster',detail:'Rp '+(raw('b2')||'0')+' M seumur hidup (per nasabah)'},
+  {icon:'％',title:'No Claim Diskon',detail:'10% tahun ke-1; 15% tahun ke-2 dst.'},
+  {icon:'★',title:'No Claim Bonus',detail:'Limit premi +10% (maks. 50%)'}
+ ];
+ const names=[$('p0-name').value.trim()||'Plan 1',$('p1-name').value.trim()||'Plan 2',$('p2-name').value.trim()||'Plan 3'];
+ const plans=names.map((name,i)=>({
+  name,
+  premium:'Rp '+formatNumber(raw(`p${i}-premium`)||'0'),
+  limit:'Rp '+formatNumber(raw(`p${i}-limit`)||'0')+'M',
+  deductible:'Rp '+formatNumber(raw(`p${i}-deductible`)||'0')+(i===0?'':' jt')
+ }));
+ return {brand:'MiUHC (Asuransi Kesehatan)',benefitHeading:'Manfaat Umum',planHeading:'Pilihan Plan',disclaimer:'Infografik ini hanya sebagai sarana presentasi agen kepada calon/nasabah. Seluruh manfaat, premi, limit, dan ketentuan, mengikuti dokumen resmi polis.',benefits,plans};
 }
-function syncAndRender(){render()}
-$("panel");
-$("benefits").addEventListener("input",e=>{let item=e.target.closest(".item");if(!item)return;data.benefits[+item.dataset.index][e.target.dataset.key]=e.target.value;render()});
-$("plans").addEventListener("input",e=>{let item=e.target.closest(".item");if(!item)return;data.plans[+item.dataset.index][e.target.dataset.key]=e.target.value;render()});
+function rr(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}}
+function draw(){
+ const d=get(),w=745;
+ const benefitTop=112, benefitHeight=216, benefitBottom=benefitTop+benefitHeight;
+ const planTitleY=benefitBottom+42, cardHeaderY=planTitleY+8, cardTop=cardHeaderY+16;
+ const cardWidth=216, cardHeight=258, xs=[20,263,506];
+ const cardBottom=cardTop+cardHeight;
+ const footerTop=cardBottom+37, footerLabelY=footerTop+24, footerTextY=footerTop+50;
+ const footer=d.disclaimer;
+ const footerFont='15px Arial', footerWidth=705, lineHeight=22;
+ ctx.font=footerFont;
+ const words=footer.split(/\s+/); let lines=[],line='';
+ words.forEach(word=>{
+   const test=line?line+' '+word:word;
+   if(ctx.measureText(test).width>footerWidth && line){lines.push(line);line=word;}
+   else line=test;
+ });
+ if(line)lines.push(line);
+ const h=footerTextY+(lines.length-1)*lineHeight+30;
+ C.width=w; C.height=h;
+ ctx.fillStyle='#fbfaf6';ctx.fillRect(0,0,w,h);
 
-document.querySelectorAll("#benefits,#plans").forEach(parent=>parent.addEventListener("click",e=>{if(!e.target.classList.contains("remove"))return;let item=e.target.closest(".item"),type=item.dataset.type,idx=+item.dataset.index;if(type==="benefit")data.benefits.splice(idx,1);else data.plans.splice(idx,1);renderInputs();render()}));
-$("addBenefit").onclick=()=>{data.benefits.push({label:"Manfaat baru",value:"Isi detail manfaat",icon:"＋"});renderInputs();render()};
-$("addPlan").onclick=()=>{data.plans.push({name:"Plan baru",premium:"Isi premi / tahun",limit:"Isi limit",deductible:"Isi deductible"});renderInputs();render()};
-function setStatus(t){$("status").textContent=t}
-function getSvg(){return $("preview").querySelector("svg")}
-$("download").onclick=()=>{const svg=getSvg(),xml=new XMLSerializer().serializeToString(svg),blob=new Blob([xml],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const canvas=document.createElement("canvas"),scale=2;canvas.width=img.width*scale;canvas.height=img.height*scale;const ctx=canvas.getContext("2d");ctx.scale(scale,scale);ctx.drawImage(img,0,0);URL.revokeObjectURL(url);canvas.toBlob(b=>{const a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download=(data.brand||"infografik").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png";a.click();URL.revokeObjectURL(u);setStatus("PNG berhasil dibuat.")},"image/png")};img.onerror=()=>{URL.revokeObjectURL(url);setStatus("Gagal membuat PNG. Coba gunakan browser terbaru.")};img.src=url};
-$("save").onclick=()=>{localStorage.setItem("infographic-generator-draft",JSON.stringify(data));setStatus("Draft tersimpan di browser ini.")};
-$("exportJson").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="data-infografik.json";a.click();URL.revokeObjectURL(url);setStatus("Data JSON berhasil diekspor.")};
-$("importBtn").onclick=()=>$("importFile").click();
-$("importFile").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const imported=JSON.parse(await f.text());data={...imported,brand:defaults.brand,subtitle:defaults.subtitle,benefitTitle:defaults.benefitTitle,planTitle:defaults.planTitle,disclaimer:defaults.disclaimer};renderInputs();render();setStatus("Data berhasil diimpor. Identitas dan footer tetap terkunci.")}catch(err){setStatus("File JSON tidak valid.")}e.target.value=""};
-$("reset").onclick=()=>{if(!confirm("Kembalikan ke data contoh?"))return;data=structuredClone(defaults);renderInputs();render();setStatus("Data contoh dipulihkan.")};
-try{const saved=localStorage.getItem("infographic-generator-draft");if(saved){data={...JSON.parse(saved),brand:defaults.brand,subtitle:defaults.subtitle,benefitTitle:defaults.benefitTitle,planTitle:defaults.planTitle,disclaimer:defaults.disclaimer}}}catch(e){}
-renderInputs();render();
+ // Header: one icon and one product title, aligned with the content panels.
+ rr(20,22,46,46,23,'#dff1eb');
+ ctx.fillStyle='#288477';ctx.font='bold 36px Arial';ctx.textAlign='center';
+ ctx.fillText('+',43,57);
+ ctx.fillStyle='#203743';ctx.font='700 36px Arial';ctx.textAlign='left';
+ ctx.fillText(d.brand||'MiUHC (Asuransi Kesehatan)',84,55);
+
+ // Benefits panel: full desktop width, aligned with plan-card group.
+ rr(20,benefitTop,710,benefitHeight,20,'#eaf8f5','#b9d9d2');
+ rr(20,benefitTop,710,56,20,'#d3eee8');ctx.fillRect(20,benefitTop+34,710,22);
+ ctx.fillStyle='#24444a';ctx.font='bold 22px Arial';ctx.textAlign='center';
+ ctx.fillText(d.benefitHeading,375,benefitTop+37);ctx.textAlign='left';
+ const ben=d.benefits.slice(0,6);
+ ben.forEach((b,i)=>{
+   const col=i<3?0:1,row=i%3,x=45+col*325,y=benefitTop+71+row*51;
+   rr(x,y-12,38,38,19,'#fff','#c6ddd7');
+   ctx.fillStyle='#44877e';ctx.font='bold 22px Arial';ctx.textAlign='center';
+   ctx.fillText(b.icon,x+19,y+14);ctx.textAlign='left';
+   ctx.fillStyle='#1e3039';ctx.font='bold 17px Arial';ctx.fillText(b.title,x+51,y+2);
+   ctx.fillStyle='#52636a';ctx.font='15px Arial';ctx.fillText(b.detail,x+51,y+22);
+ });
+
+ // Plan heading and three cards, matching the desktop reference proportions.
+ ctx.textAlign='center';ctx.fillStyle='#203743';ctx.font='bold 25px Arial';
+ ctx.fillText(d.planHeading,375,planTitleY);ctx.textAlign='left';
+ const colors=[['#e8f1fa','#b8d2e3'],['#fff4d8','#e5d49b'],['#eaf5e8','#bfd8bd']];
+ const plans=d.plans.slice(0,3);
+ plans.forEach((p,i)=>{
+   const x=xs[i],co=colors[i],center=x+cardWidth/2;
+   rr(x,cardTop,cardWidth,cardHeight,18,co[0],co[1]);
+   rr(x+10,cardHeaderY,cardWidth-20,36,18,co[1]);
+   ctx.fillStyle='#203743';ctx.font='bold 17px Arial';ctx.textAlign='center';
+   ctx.fillText(p.name,center,cardHeaderY+24);
+
+   ctx.fillStyle='#68777a';ctx.font='bold 11px Arial';
+   ctx.fillText('PREMI per TAHUN',center,cardTop+61);
+   ctx.fillStyle='#203743';ctx.font='bold 20px Arial';
+   ctx.fillText(p.premium,center,cardTop+86);
+   ctx.textAlign='left';
+   ctx.strokeStyle=co[1];ctx.lineWidth=1.5;
+   ctx.beginPath();ctx.moveTo(x+17,cardTop+120);ctx.lineTo(x+cardWidth-17,cardTop+120);ctx.stroke();
+   ctx.fillStyle='#68777a';ctx.font='bold 12px Arial';
+   ctx.fillText('LIMIT per Tahun',x+18,cardTop+154);
+   ctx.fillStyle='#203743';ctx.font='bold 22px Arial';
+   ctx.fillText(p.limit,x+18,cardTop+178);
+   ctx.fillStyle='#68777a';ctx.font='bold 12px Arial';
+   ctx.fillText('DEDUCTIBLE per Tahun',x+18,cardTop+209);
+   ctx.fillStyle='#203743';ctx.font='bold 22px Arial';
+   ctx.fillText(p.deductible,x+18,cardTop+233);
+ });
+
+ // Fixed footer, left-aligned to the cards and wrapped within canvas bounds.
+ ctx.fillStyle='#607078';ctx.font='bold 14px Arial';ctx.textAlign='left';
+ ctx.fillText('CATATAN:',20,footerLabelY);
+ ctx.font=footerFont;ctx.fillStyle='#607078';
+ lines.forEach((txt,i)=>ctx.fillText(txt,20,footerTextY+i*lineHeight));
+ ctx.textAlign='left';
+}
+$('toPreview').onclick=()=>show('preview');
+$('tabForm').onclick=()=>show('form');
+$('tabPreview').onclick=()=>show('preview');
+$('editAgain').onclick=()=>show('form');
+function show(which){
+ const form=which==='form';
+ $('formPane').classList.toggle('active',form);
+ $('previewPane').classList.toggle('active',!form);
+ $('tabForm').classList.toggle('active',form);
+ $('tabPreview').classList.toggle('active',!form);
+ if(!form)draw();
+}
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',draw));
+$('reset').onclick=()=>{
+ const defaults={'b0':'2 Beds','b1':'500','b2':'6','p0-name':'Jade','p1-name':'Jade Smart Lite','p2-name':'Jade Smart','p0-premium':'26224700','p0-limit':'4','p0-deductible':'0','p1-premium':'22782700','p1-limit':'4','p1-deductible':'5','p2-premium':'17046100','p2-limit':'4','p2-deductible':'10'};
+ Object.entries(defaults).forEach(([id,v])=>$(id).value=v);
+ document.querySelectorAll('input.number').forEach(el=>el.value=formatNumber(el.value));
+ draw();
+};
+$('download').onclick=()=>{
+ draw();
+ C.toBlob(blob=>{
+  if(!blob){alert('PNG tidak dapat dibuat di browser ini.');return}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='miuhc-infografis.png';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ },'image/png');
+};
+attachNumberFormatting();
+draw();
+})();
 </script>
-</body>
-</html>
+</body></html>
