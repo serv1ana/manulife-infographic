@@ -82,7 +82,14 @@ function setTab(plan, mode) {
 function resizeFrame(frame) {
  try {
    const doc = frame.contentDocument;
-   if (doc) frame.style.height = Math.max(420, doc.documentElement.scrollHeight, doc.body.scrollHeight) + 'px';
+   if (!doc) return;
+
+   const main = doc.querySelector('main');
+   const contentHeight = main
+     ? Math.ceil(main.getBoundingClientRect().bottom + frame.contentWindow.scrollY + 12)
+     : Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+
+   frame.style.height = Math.max(240, contentHeight) + 'px';
  } catch(e) {}
 }
 document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.plan, btn.dataset.mode)));
