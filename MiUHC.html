@@ -137,17 +137,17 @@ function attachNumberFormatting(){
 function get(){
  const benefits=[
   {icon:'✚',title:'Rawat Inap',detail:$('b0').value.trim()},
-  {icon:'♡',title:'Pendamping',detail:'Rp '+(raw('b1')||'0')+'rb/hari'},
-  {icon:'⬡',title:'Limit Booster',detail:'Rp '+(raw('b2')||'0')+' M seumur hidup (per nasabah)'},
+  {icon:'♡',title:'Pendamping',detail:raw('b1')?'Rp '+raw('b1')+'rb/hari':''},
+  {icon:'⬡',title:'Limit Booster',detail:raw('b2')?'Rp '+raw('b2')+' M seumur hidup (per nasabah)':''},
   {icon:'％',title:'No Claim Diskon',detail:'10% tahun ke-1; 15% tahun ke-2 dst.'},
   {icon:'★',title:'No Claim Bonus',detail:'Limit premi +10% (maks. 50%)'}
  ];
  const names=[$('p0-name').value.trim()||'Plan 1',$('p1-name').value.trim()||'Plan 2',$('p2-name').value.trim()||'Plan 3'];
  const plans=names.map((name,i)=>({
   name,
-  premium:'Rp '+formatNumber(raw(`p${i}-premium`)||'0'),
-  limit:'Rp '+formatNumber(raw(`p${i}-limit`)||'0')+'M',
-  deductible:'Rp '+formatNumber(raw(`p${i}-deductible`)||'0')+(i===0?'':' jt')
+premium:raw(`p${i}-premium`)?'Rp '+formatNumber(raw(`p${i}-premium`)):'',
+limit:raw(`p${i}-limit`)?'Rp '+formatNumber(raw(`p${i}-limit`))+'M':'',
+deductible:raw(`p${i}-deductible`)?'Rp '+formatNumber(raw(`p${i}-deductible`))+(i===0?'':' jt'):''
  }));
  return {brand:'MiUHC (Asuransi Kesehatan)',benefitHeading:'Manfaat Umum',planHeading:'Pilihan Plan',disclaimer:'Infografik ini hanya sebagai sarana presentasi agen kepada calon/nasabah. Seluruh manfaat, premi, limit, dan ketentuan, mengikuti dokumen resmi polis.',benefits,plans};
 }
