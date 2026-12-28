@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MiUHC Infographic Generator</title>
+<style>
+:root{--ink:#172b3a;--muted:#64748b;--line:#dbe5e7;--paper:#fbfaf5;--teal:#dff3ef;--blue:#e5f0fa;--yellow:#fff2cf;--green:#e7f4e8;--accent:#327f78}
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{padding:24px clamp(16px,4vw,44px);background:linear-gradient(120deg,#e7f4f0,#f8f4e8);border-bottom:1px solid #dce8e3}
+h1{font-size:clamp(23px,3vw,34px);margin:0 0 5px;letter-spacing:-.04em}header p{margin:0;color:#526872}
+main{display:grid;grid-template-columns:minmax(320px,430px) minmax(0,1fr);gap:22px;padding:22px clamp(12px,3vw,34px);align-items:start}
+.panel,.preview-shell{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #183a3a0b}
+.panel{padding:18px;max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:16px}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:16px;margin:20px 0 10px;color:#37625e;text-transform:uppercase;letter-spacing:.06em}
+label{display:block;font-size:12px;font-weight:700;color:#536875;margin:0 0 5px}
+input,textarea,select{width:100%;border:1px solid #d7e1e2;border-radius:9px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff;outline:none}
+input:focus,textarea:focus{border-color:#6aa99f;box-shadow:0 0 0 3px #6aa99f20}
+textarea{min-height:65px;resize:vertical}.field{margin-bottom:11px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid #e1e9e9;border-radius:12px;padding:12px;margin:10px 0;background:#fcfdfc}
+.item-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px;font-weight:700;font-size:13px}
+button{border:0;border-radius:10px;padding:10px 13px;font-weight:700;font-size:13px;cursor:pointer}
+.primary{background:#287c73;color:white}.secondary{background:#eaf4f1;color:#28655f}.danger{background:#fff0ee;color:#a3443c;padding:6px 9px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.help{font-size:12px;color:var(--muted);margin:7px 0 0}.preview-shell{padding:16px;min-width:0}
+.preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.preview-top strong{font-size:15px}.preview-top span{font-size:12px;color:var(--muted)}
+#preview{background:#fbfaf5;border:1px solid #e8e8dd;border-radius:14px;overflow:auto;text-align:center}
+#art{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.status{font-size:12px;color:#47766e;margin-top:9px;min-height:18px}
+@media(max-width:900px){main{grid-template-columns:1fr}.panel{position:static;max-height:none}.preview-shell{order:-1}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Infographic Generator</h1><p>Generator infografik manfaat dan perbandingan plan asuransi · Modern pastel</p></header>
+<main>
+<section class="panel">
+<h2>Data infografik</h2>
+<p class="help">Identitas produk dan catatan penggunaan sudah ditetapkan sebagai standar dan tidak dapat diubah.</p>
+<h3>Manfaat umum</h3>
+<div id="benefits"></div>
+<button class="secondary" id="addBenefit">＋ Tambah manfaat</button>
+<h3>Pilihan plan</h3>
+<div id="plans"></div>
+<button class="secondary" id="addPlan">＋ Tambah plan</button>
+<div class="actions">
+ <button class="primary" id="download">Unduh PNG</button>
+ <button class="secondary" id="save">Simpan draft</button>
+ <button class="secondary" id="exportJson">Ekspor data</button>
+ <button class="secondary" id="importBtn">Impor data</button>
+ <input id="importFile" type="file" accept="application/json" hidden>
+ <button class="danger" id="reset">Reset contoh</button>
+</div>
+<p class="help">Draft disimpan di browser/perangkat ini. Ekspor data membuat file JSON sebagai cadangan yang bisa diimpor kembali.</p>
+<div class="status" id="status" aria-live="polite"></div>
+</section>
+<section class="preview-shell">
+<div class="preview-top"><div><strong>Live preview</strong><br><span>Pratinjau berubah otomatis saat data diedit.</span></div><span>Format portrait · PNG resolusi tinggi</span></div>
+<div id="preview"><svg id="art" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pratinjau infografik"></svg></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const defaults={
+ brand:"MiUHC (Asuransi Kesehatan)",subtitle:" ",benefitTitle:"Manfaat Umum",planTitle:"Pilihan Plan",
+ disclaimer:"CATATAN: Infografik ini hanya sebagai sarana presentasi agen kepada calon/nasabah. Seluruh manfaat, premi, limit, dan ketentuan, mengikuti dokumen resmi polis.",
+ benefits:[
+  {label:"Rawat Inap",value:"2 Beds",icon:"✚"},
+  {label:"No Claim Diskon",value:"10% tahun ke-1; 15% tahun ke-2 dst.",icon:"％"},
+  {label:"Pendamping",value:"Rp 500rb/hari",icon:"♡"},
+  {label:"No Claim Bonus",value:"Limit premi +10% (maks. 50%)",icon:"★"},
+  {label:"Limit Booster",value:"Rp 6 M seumur hidup (per nasabah)",icon:"⬡"}
+ ],
+ plans:[
+  {name:"Jade",premium:"Rp 26.224.700",limit:"Rp 4M",deductible:"Rp 0"},
+  {name:"Jade Smart Lite",premium:"Rp 22.782.700",limit:"Rp 4M",deductible:"Rp 5 jt"},
+  {name:"Jade Smart",premium:"Rp 17.046.100",limit:"Rp 4M",deductible:"Rp 10 jt"}
+ ]
+};
+let data=structuredClone(defaults);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+function readTop(){} // Identitas dan footer dikunci sebagai standar.
+function renderInputs(){
+ $("benefits").innerHTML=data.benefits.map((b,i)=>`<div class="item" data-type="benefit" data-index="${i}"><div class="item-head"><span>Manfaat ${i+1}</span><button class="danger remove">Hapus</button></div><div class="two"><div class="field"><label>Nama manfaat</label><input data-key="label" value="${esc(b.label)}"></div><div class="field"><label>Ikon / simbol</label><input data-key="icon" value="${esc(b.icon)}" maxlength="4"></div></div><div class="field"><label>Detail manfaat</label><input data-key="value" value="${esc(b.value)}"></div></div>`).join("");
+ $("plans").innerHTML=data.plans.map((p,i)=>`<div class="item" data-type="plan" data-index="${i}"><div class="item-head"><span>Plan ${i+1}</span><button class="danger remove">Hapus</button></div><div class="field"><label>Nama plan</label><input data-key="name" value="${esc(p.name)}"></div><div class="field"><label>Premi per tahun</label><input data-key="premium" value="${esc(p.premium)}"></div><div class="two"><div class="field"><label>Limit per Tahun</label><input data-key="limit" value="${esc(p.limit)}"></div><div class="field"><label>Deductible</label><input data-key="deductible" value="${esc(p.deductible)}"></div></div></div>`).join("");
+}
+function text(x,y,str,size=20,weight=500,fill="#18313b",anchor="start"){return `<text x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${esc(str)}</text>`}
+function wrap(str,max){let words=String(str??"").split(/\s+/),lines=[],line="";for(const w of words){if((line+" "+w).trim().length>max&&line){lines.push(line);line=w}else line=(line+" "+w).trim()}if(line)lines.push(line);return lines}
+function render(){
+ readTop();
+ const W=900, margin=44, cardGap=18, n=Math.max(1,data.plans.length), cols=Math.min(n,4), cardW=(W-2*margin-cardGap*(cols-1))/cols;
+ const benefitRows=Math.ceil(data.benefits.length/2), benefitH=Math.max(160,72+benefitRows*62);
+ const planTop=225+benefitH, cardH=310, planRows=Math.ceil(n/4), H=planTop+planRows*(cardH+18)+112;
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" id="art" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="100%" height="100%" fill="#fbfaf5"/>`;
+ s+=`<circle cx="72" cy="65" r="28" fill="#d8eee8"/><path d="M60 65h24M72 53v24" stroke="#287c73" stroke-width="7" stroke-linecap="round"/>`;
+ s+=text(120,77,data.brand,43,700,"#152d37")+text(122,113,data.subtitle,22,400,"#536a70");
+ s+=`<rect x="${margin}" y="146" width="${W-2*margin}" height="${benefitH}" rx="23" fill="#eaf7f4" stroke="#b9d9d2" stroke-width="2"/><path d="M${margin+23} 146h${W-2*margin-46}a23 23 0 0 1 23 23v43H${margin}v-43a23 23 0 0 1 23-23" fill="#d1eee8"/>`;
+ s+=text(W/2,190,data.benefitTitle,27,700,"#173b40","middle");
+ data.benefits.forEach((b,i)=>{let col=i%2,row=Math.floor(i/2),x=margin+34+col*390,y=245+row*62;s+=`<circle cx="${x+20}" cy="${y-8}" r="22" fill="#fff" stroke="#b6d8d0" stroke-width="2"/>`;s+=text(x+20,y,b.icon||"•",24,700,"#367c73","middle");s+=text(x+58,y-12,b.label,18,700,"#18313b");wrap(b.value,38).slice(0,2).forEach((ln,j)=>s+=text(x+58,y+12+j*20,ln,16,500,"#435b62"))});
+ s+=text(W/2,planTop-28,data.planTitle,28,700,"#18313b","middle");
+ const colors=[["#e9f2fa","#b8d0e1"],["#fff4d8","#e7d39a"],["#eaf5e9","#bdd9bd"],["#f0eafb","#d2c3e8"]];
+ data.plans.forEach((p,i)=>{let row=Math.floor(i/4),col=i%4,x=margin+col*(cardW+cardGap),y=planTop+row*(cardH+18),c=colors[i%4];s+=`<rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="20" fill="${c[0]}" stroke="${c[1]}" stroke-width="2"/>`;s+=`<rect x="${x+12}" y="${y-18}" width="${cardW-24}" height="42" rx="21" fill="${c[1]}"/>`;s+=text(x+cardW/2,y+10,p.name,18,700,"#18313b","middle");s+=text(x+cardW/2,y+75,"PREMI per TAHUN",12,700,"#62777c","middle");wrap(p.premium,Math.max(15,Math.floor(cardW/9))).slice(0,2).forEach((ln,j)=>s+=text(x+cardW/2,y+105+j*24,ln,23,700,"#18313b","middle"));s+=`<line x1="${x+20}" y1="${y+145}" x2="${x+cardW-20}" y2="${y+145}" stroke="${c[1]}" stroke-width="2"/>`;s+=text(x+22,y+185,"LIMIT per Tahun",12,700,"#62777c");s+=text(x+22,y+213,p.limit,22,700,"#18313b");s+=text(x+22,y+250,"DEDUCTIBLE per Tahun",12,700,"#62777c");s+=text(x+22,y+278,p.deductible,22,700,"#18313b")});
+ const footerLines=wrap(data.disclaimer,105);
+ footerLines.forEach((line,i)=>{s+=text(margin,H-30-(footerLines.length-1-i)*18,line,14,400,"#64777d")});
+ s+="</svg>";
+ $("preview").innerHTML=s;
+}
+function syncAndRender(){render()}
+$("panel");
+$("benefits").addEventListener("input",e=>{let item=e.target.closest(".item");if(!item)return;data.benefits[+item.dataset.index][e.target.dataset.key]=e.target.value;render()});
+$("plans").addEventListener("input",e=>{let item=e.target.closest(".item");if(!item)return;data.plans[+item.dataset.index][e.target.dataset.key]=e.target.value;render()});
+
+document.querySelectorAll("#benefits,#plans").forEach(parent=>parent.addEventListener("click",e=>{if(!e.target.classList.contains("remove"))return;let item=e.target.closest(".item"),type=item.dataset.type,idx=+item.dataset.index;if(type==="benefit")data.benefits.splice(idx,1);else data.plans.splice(idx,1);renderInputs();render()}));
+$("addBenefit").onclick=()=>{data.benefits.push({label:"Manfaat baru",value:"Isi detail manfaat",icon:"＋"});renderInputs();render()};
+$("addPlan").onclick=()=>{data.plans.push({name:"Plan baru",premium:"Isi premi / tahun",limit:"Isi limit",deductible:"Isi deductible"});renderInputs();render()};
+function setStatus(t){$("status").textContent=t}
+function getSvg(){return $("preview").querySelector("svg")}
+$("download").onclick=()=>{const svg=getSvg(),xml=new XMLSerializer().serializeToString(svg),blob=new Blob([xml],{type:"image/svg+xml;charset=utf-8"}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{const canvas=document.createElement("canvas"),scale=2;canvas.width=img.width*scale;canvas.height=img.height*scale;const ctx=canvas.getContext("2d");ctx.scale(scale,scale);ctx.drawImage(img,0,0);URL.revokeObjectURL(url);canvas.toBlob(b=>{const a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download=(data.brand||"infografik").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png";a.click();URL.revokeObjectURL(u);setStatus("PNG berhasil dibuat.")},"image/png")};img.onerror=()=>{URL.revokeObjectURL(url);setStatus("Gagal membuat PNG. Coba gunakan browser terbaru.")};img.src=url};
+$("save").onclick=()=>{localStorage.setItem("infographic-generator-draft",JSON.stringify(data));setStatus("Draft tersimpan di browser ini.")};
+$("exportJson").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="data-infografik.json";a.click();URL.revokeObjectURL(url);setStatus("Data JSON berhasil diekspor.")};
+$("importBtn").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{try{const f=e.target.files[0];if(!f)return;const imported=JSON.parse(await f.text());data={...imported,brand:defaults.brand,subtitle:defaults.subtitle,benefitTitle:defaults.benefitTitle,planTitle:defaults.planTitle,disclaimer:defaults.disclaimer};renderInputs();render();setStatus("Data berhasil diimpor. Identitas dan footer tetap terkunci.")}catch(err){setStatus("File JSON tidak valid.")}e.target.value=""};
+$("reset").onclick=()=>{if(!confirm("Kembalikan ke data contoh?"))return;data=structuredClone(defaults);renderInputs();render();setStatus("Data contoh dipulihkan.")};
+try{const saved=localStorage.getItem("infographic-generator-draft");if(saved){data={...JSON.parse(saved),brand:defaults.brand,subtitle:defaults.subtitle,benefitTitle:defaults.benefitTitle,planTitle:defaults.planTitle,disclaimer:defaults.disclaimer}}}catch(e){}
+renderInputs();render();
+</script>
+</body>
+</html>
