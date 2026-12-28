@@ -245,7 +245,7 @@ function show(which){
 }
 document.querySelectorAll('input').forEach(el=>el.addEventListener('input',draw));
 $('reset').onclick=()=>{
- const defaults={'b0':'2 Beds','b1':'500','b2':'6','p0-name':'Jade','p1-name':'Jade Smart Lite','p2-name':'Jade Smart','p0-premium':'26224700','p0-limit':'4','p0-deductible':'0','p1-premium':'22782700','p1-limit':'4','p1-deductible':'5','p2-premium':'17046100','p2-limit':'4','p2-deductible':'10'};
+ const defaults={'b0':'- Beds','b1':'','b2':'','p0-name':'','p1-name':'','p2-name':'','p0-premium':'','p0-limit':'','p0-deductible':'','p1-premium':'','p1-limit':'','p1-deductible':'','p2-premium':'','p2-limit':'','p2-deductible':''};
  Object.entries(defaults).forEach(([id,v])=>$(id).value=v);
  document.querySelectorAll('input.number').forEach(el=>el.value=formatNumber(el.value));
  draw();
