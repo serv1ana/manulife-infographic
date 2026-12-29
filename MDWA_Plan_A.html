@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MDWA Plan A</title>
+<style>
+:root{--ink:#203743;--green:#159b68;--mint:#e7f4ee;--line:#dce5e1;--muted:#68777b}*{box-sizing:border-box}body{margin:0;background:#f4f7f6;color:var(--ink);font:15px Arial}
+header{background:white;padding:15px 22px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}.logo{background:var(--mint);color:var(--green);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:23px;font-weight:bold}header small{display:block;color:var(--muted);margin-top:4px}
+.tabs,main{max-width:1200px;margin-left:auto;margin-right:auto;padding:0 16px}.tabs{display:flex;gap:7px;margin-top:20px}.tab{border:1px solid var(--line);background:white;padding:12px 20px;border-radius:9px 9px 0 0;color:var(--ink);font-weight:bold}.tab.active{background:var(--green);color:white}.tab:disabled{background:#edf0ef;color:#aab3af;border-style:dashed}
+main{margin-bottom:25px}.panel{background:white;border:1px solid var(--line);border-radius:0 12px 12px 12px;padding:20px;box-shadow:0 3px 14px #173b3010}h2{font-size:20px;margin:0 0 6px}.hint{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 17px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}input,select{width:100%;height:40px;border:1px solid #cbd8d3;border-radius:8px;padding:0 10px;color:var(--ink);background:white;font-size:14px}input:disabled{background:#f0f3f2;color:#aab2ae}.planname{width:210px}
+.currency{display:flex;gap:8px}.currency label{margin:0}.currency input{position:absolute;opacity:0;width:1px}.currency span{display:block;padding:11px 20px;border:1px solid #cbd8d3;border-radius:8px;font-weight:bold}.currency input:checked+span{background:var(--mint);border-color:var(--green);color:var(--green)}
+.premrow{display:grid;grid-template-columns:65px minmax(180px,300px);gap:8px}.unit{height:40px;background:#f0f5f2;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-weight:bold}
+.notice{background:#fff8e8;border:1px solid #f0dfb8;color:#78633c;border-radius:8px;padding:10px 12px;font-size:12px;margin:10px 0 16px}
+.pay{border:1px solid var(--line);border-radius:11px;margin:12px 0;overflow:hidden}.payhead{background:#eef6f2;padding:13px 16px;display:flex;justify-content:space-between;gap:10px}.payhead h3{font-size:16px;margin:0}.payhead small{color:var(--muted)}.matrix-wrap{padding:10px;overflow-x:auto}.matrix{display:grid;grid-template-columns:minmax(230px,1.15fr) minmax(190px,1fr) minmax(190px,1fr);gap:8px;min-width:650px;align-items:stretch}.matrix-head{background:#f4f8f6;border:1px solid #e0e8e4;border-radius:8px;padding:10px;color:var(--green);font-size:13px;font-weight:bold;text-align:center}.matrix-label{padding:12px 8px;border-bottom:1px solid #e7eeea;display:flex;flex-direction:column;justify-content:center;font-size:12px;font-weight:bold;line-height:1.35}.matrix-cell{padding:9px;border:1px solid #e0e8e4;border-radius:8px;display:flex;align-items:center}.matrix-cell input{width:100%;min-width:0}.matrix-spacer{padding:8px}.field{margin:8px 0}.riders{border:1px solid var(--line);border-radius:11px;padding:15px;margin-top:17px}.riders h3{font-size:16px;margin:0 0 10px}.rider{display:grid;grid-template-columns:260px 1fr;gap:12px;border-top:1px solid #edf1ef;padding:12px 0}.alpp-inline{display:grid;grid-template-columns:190px minmax(180px,1fr);gap:10px;align-items:center}.alpp-inline label{font-size:13px;font-weight:bold}.alpp-inline.locked{opacity:.42}.waiver-note{align-self:center;color:var(--muted);font-size:12px;background:#f5f8f6;border:1px solid #e2eae6;border-radius:8px;padding:10px 12px}.waiver-row .check{align-self:center}.currency-note{display:block;color:var(--muted);font-size:11px;margin-top:5px}.check{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:bold;line-height:1.4}.check input{width:18px;height:18px;margin:0;accent-color:var(--green)}.riderfields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.locked{opacity:.42}.intro{display:grid;grid-template-columns:1fr 1fr;gap:14px}.introcard{border:1px solid var(--line);border-radius:10px;padding:16px}.introcard h3{margin:0 0 10px}.inactive{padding:40px;text-align:center;background:#f1f3f2;border:1px dashed #bdc8c3;border-radius:12px;color:#87938e}footer{border-top:1px solid var(--line);padding-top:12px;margin-top:18px;color:var(--muted);font-size:11px;line-height:1.5}
+.premiumbar{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin:12px 0 16px}.premiumfield{min-width:280px}.payhead{padding:10px 13px}.payhead h3{font-size:14px}.tenor h4{font-size:12px}.riderfields{min-width:0}.pay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}.pay{margin:0;min-width:0}.payhead{align-items:center}.compact-matrix{padding:10px}.term-head{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}.term-head span{display:none}.term-head b{background:#f0f6f3;color:var(--green);border:1px solid #e0e8e4;border-radius:7px;padding:8px 3px;text-align:center;font-size:11px;line-height:1.4}.benefit-block{border:1px solid #e3ebe7;border-radius:8px;padding:9px;margin-bottom:8px}.benefit-title{font-size:12px;font-weight:bold;line-height:1.35;margin-bottom:8px;min-height:32px}.benefit-inputs{display:grid;grid-template-columns:1fr 1fr;gap:7px}.term-input span{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.term-input input{height:36px;padding:0 7px;font-size:13px}.compact-riders{margin:0 9px 10px;padding:10px}.compact-riders h4{font-size:13px;margin:0 0 6px}.compact-riders .rider{grid-template-columns:1fr;gap:7px;padding:9px 0}.compact-riders .alpp-inline{grid-template-columns:1fr;gap:5px}.compact-riders .alpp-inline label{font-size:11px}.compact-riders .check{font-size:11px}.compact-riders .waiver-note{font-size:11px;padding:7px}.compact-riders .rider .check input{flex:0 0 18px}.fee-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center;padding:6px 0 9px;border-bottom:1px solid #edf1ef}.fee-row label{font-size:10px;font-weight:bold;line-height:1.3}.fee-row input{height:34px;font-size:12px;padding:0 7px}.fee-row input:disabled{background:#f0f3f2}.total-box{margin:0 9px 10px;padding:10px;border:1px solid #dce8e2;border-radius:8px;background:#f7faf8}.total-box label{display:block;font-size:12px;font-weight:bold;color:#8b3045;margin-bottom:5px}.total-box output{display:block;font-size:18px;font-weight:bold;color:var(--ink);padding:7px 0}.total-box small{display:block;color:var(--muted);font-size:10px;line-height:1.35}
+@media(max-width:980px){.pay-grid{grid-template-columns:1fr 1fr}.pay:last-child{grid-column:1/-1}}@media(max-width:720px){.pay-grid{grid-template-columns:1fr}.pay:last-child{grid-column:auto}.alpp-inline{grid-template-columns:1fr}.tabs{flex-wrap:nowrap}.premiumbar{align-items:stretch;gap:10px}.premiumfield{min-width:100%}.tabs{overflow:auto;gap:5px}.tab{white-space:nowrap;padding:11px 14px;font-size:13px}main{padding:0 9px}.panel{padding:13px}.intro{grid-template-columns:1fr}.rider{grid-template-columns:1fr}.riderfields{grid-template-columns:1fr 1fr}.planname{width:100%}}
+
+/* Compact layout refinement */
+header{padding:9px 16px}.logo{width:32px;height:32px;font-size:19px}
+.tabs{margin-top:10px}.tab{padding:9px 15px}
+main{margin-bottom:12px}.panel{padding:12px}
+h2{font-size:18px;margin-bottom:2px}
+.premiumbar{margin:7px 0 10px;gap:12px}.premiumbar .field{margin:0}.premiumbar .field label{font-size:11px;margin-bottom:4px}.currency span{padding:8px 14px;font-size:12px}.premrow{grid-template-columns:56px minmax(150px,250px);gap:6px}.premrow input,.unit{height:34px;font-size:13px}.currency-note{display:none}
+.pay-grid{gap:8px}.payhead{padding:7px 9px}.payhead h3{font-size:12px}.payhead small{font-size:10px}
+.compact-matrix{padding:7px}.term-head{gap:5px;margin-bottom:6px}.term-head b{padding:6px 2px;font-size:10px}
+.benefit-block{padding:7px;margin-bottom:6px}.benefit-title{font-size:10px;min-height:27px;margin-bottom:5px}.benefit-inputs{gap:5px}.term-input span{font-size:9px;margin-bottom:3px}.term-input input{height:30px;font-size:11px;padding:0 6px}
+.compact-riders{margin:0 7px 7px;padding:7px}.compact-riders h4{font-size:11px;margin-bottom:4px}
+.rider-inline{display:grid;grid-template-columns:1fr;gap:5px;padding:7px 0;border-top:1px solid #edf1ef}
+.rider-inline .check{font-size:10px;align-items:center;gap:6px}
+.rider-inline .check input{width:15px;height:15px;flex-basis:15px}
+.rider-inputs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding-left:21px}
+.mini-field span{display:block;font-size:9px;color:var(--muted);margin-bottom:3px}
+.mini-field input{height:29px;font-size:11px;padding:0 6px}
+.waiver-disabled{padding-left:21px}.waiver-disabled input{font-size:10px}
+.total-box{margin:0 7px 7px;padding:7px 8px;display:flex;justify-content:space-between;align-items:center;gap:5px}
+.total-box label{font-size:10px;margin:0}.total-box output{font-size:15px;padding:3px 0}.total-box small{font-size:8px;max-width:42%;line-height:1.25;text-align:right}
+footer{margin-top:9px;padding-top:7px;font-size:9px}
+@media(max-width:720px){.pay-grid{grid-template-columns:1fr}.pay:last-child{grid-column:auto}.rider-inputs{padding-left:0}.total-box small{font-size:9px}.panel{padding:10px}}
+
+/* Header terminology and aligned premium controls */
+.premiumbar{display:grid;grid-template-columns:max-content minmax(260px,390px);justify-content:start;align-items:end;column-gap:18px;row-gap:4px;margin:8px 0 10px}
+.premiumbar>.field:first-child{display:flex;flex-direction:column;gap:4px}
+.premiumbar .field{display:flex;flex-direction:column;gap:4px}
+.premiumbar .field label{font-size:11px;font-weight:700;margin:0}
+.premiumbar .currency{display:flex;gap:7px}
+.premiumbar .currency span{min-width:66px;text-align:center;padding:8px 14px}
+.premiumbar .premrow{display:flex;align-items:center;gap:0}
+.premiumbar .unit{height:36px;min-width:70px;border-radius:8px 0 0 8px;display:flex;align-items:center;justify-content:center}
+.premiumbar .premrow input{height:36px;min-width:0;flex:1;border-radius:0 8px 8px 0}
+@media(max-width:720px){.premiumbar{grid-template-columns:max-content minmax(180px,1fr);justify-content:start;column-gap:10px}.premiumbar .currency span{min-width:52px;padding:8px 9px}.premiumbar .unit{min-width:52px}}
+
+/* Palet warna mengikuti identitas visual MiUHC */
+:root{
+  --ink:#2b4148;
+  --green:#238b72;
+  --mint:#d8eee8;
+  --line:#d9e3df;
+  --muted:#718080;
+  --paper:#fbfaf6;
+  --soft-blue:#e8f2f8;
+  --blue-line:#c7dce8;
+  --soft-yellow:#fff5d9;
+  --yellow-line:#eadcae;
+  --soft-green:#e9f3e8;
+  --green-line:#cbdcc9;
+}
+body{background:var(--paper);color:var(--ink)}
+header{background:#fffefa;border-bottom-color:var(--line)}
+.logo{background:#e4f3ed;color:var(--green)}
+.tab{background:#fffefa;border-color:var(--line);color:var(--ink)}
+.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.tab:disabled{background:#f0f1ed;color:#aab1ad;border-color:#e2e5e0}
+.panel{background:#fffefa;border-color:var(--line);box-shadow:0 3px 14px #344b4010}
+input,select{border-color:#d3ddd8;background:#fffefa;color:var(--ink)}
+input:disabled{background:#f0f2ef;color:#a6afaa}
+.currency span{border-color:#d3ddd8;background:#fffefa}
+.currency input:checked+span{background:#e2f2ec;border-color:#65b49a;color:#238b72}
+.unit{background:#edf4ef;border-color:#dce6df}
+.notice{background:var(--soft-yellow);border-color:var(--yellow-line);color:#766747}
+.pay{background:#fffefa;border-color:var(--line)}
+.pay-grid>.pay:nth-child(1) .payhead{background:var(--soft-blue);border-bottom:1px solid var(--blue-line)}
+.pay-grid>.pay:nth-child(2) .payhead{background:var(--soft-yellow);border-bottom:1px solid var(--yellow-line)}
+.pay-grid>.pay:nth-child(3) .payhead{background:var(--soft-green);border-bottom:1px solid var(--green-line)}
+.matrix-head,.term-head b{background:#eef5f1;border-color:#dce7e1;color:#238b72}
+.matrix-cell,.benefit-block,.introcard{border-color:#e0e7e2;background:#fffefa}
+.matrix-label{border-bottom-color:#e7ece7}
+.riders{border-color:var(--line);background:#fffefa}
+.rider{border-top-color:#e8ede8}
+.waiver-note{background:#f1f4f0;border-color:#e0e6df}
+.check input{accent-color:#238b72}
+.fee-row{border-bottom-color:#e8ede8}
+.total-box{background:#f1f7f2;border-color:#d9e6dc}
+.total-box label{color:#617b70}
+.total-box output{color:var(--ink)}
+.inactive{background:#f2f3ef;border-color:#d7ded8;color:#84918a}
+footer{border-top-color:var(--line);color:var(--muted)}
+
+
+/* Preview Plan A — komposisi infografik mengikuti referensi visual MiUHC.
+   CSS ini hanya berlaku di panel preview; panel Isi Data Plan A tidak disentuh. */
+.preview-panel{padding:14px;background:#fffefa}
+.mdwa-art{background:#fbfaf6;border:1px solid #e4e4dc;border-radius:20px;padding:clamp(14px,2.3vw,28px);color:#203943}
+.art-brand{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.art-logo{width:54px;height:54px;flex:0 0 54px;border-radius:50%;display:grid;place-items:center;background:#dff1eb;color:#238b72;font-size:40px;font-weight:700;line-height:1}
+.art-brand h1{font-size:clamp(22px,2.6vw,34px);line-height:1.12;margin:0;font-weight:800;letter-spacing:-.5px}
+.art-plan-badge{margin-left:auto;flex:0 0 auto;padding:8px 14px;border-radius:999px;background:#e7f3ed;color:#267e6c;font-size:14px;font-weight:800;white-space:nowrap}
+.art-section-title{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;font-size:clamp(21px,2.3vw,29px);margin:8px 0 23px;color:#203943;flex-wrap:wrap}
+.art-section-title .art-plan-badge{margin:0;padding:7px 16px;background:#dff1eb;border:1px solid #b8dacf;color:#207d6c;font-size:clamp(14px,1.5vw,18px);box-shadow:0 2px 5px rgba(32,57,67,.08)}
+.art-pay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.art-pay-card{border:2px solid var(--art-line);background:var(--art-bg);border-radius:22px;padding:0 10px 12px;min-width:0;display:flex;flex-direction:column}
+.art-pay-title{margin:-1px -2px 8px;background:var(--art-band);border-radius:24px;text-align:center;padding:11px 5px;font-size:clamp(14px,1.4vw,18px);font-weight:800;color:#203943;line-height:1.2}
+.art-pay-frequency{text-align:center;color:#52686b;font-size:12px;margin:0 0 11px}
+.art-premium{text-align:center;padding:0 2px 12px;border-bottom:2px solid var(--art-line);margin-bottom:10px}
+.art-premium small{display:block;font-size:10px;font-weight:700;color:#687b7d;margin-bottom:5px}
+.art-premium strong{font-size:clamp(16px,1.6vw,22px);font-weight:800;overflow-wrap:anywhere}
+.art-term{background:#fffefa;border:1px solid var(--art-line);border-radius:15px;padding:10px;margin-bottom:9px}
+.art-term-title{margin:0 0 9px;background:#edf6f1;color:#267e6c;border-radius:9px;padding:8px 5px;text-align:center;font-size:12px;font-weight:800;line-height:1.25}
+.art-benefit{padding:0 1px 8px;margin-bottom:8px;border-bottom:1px solid #e5e9e3}
+.art-benefit:last-child{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.art-benefit-name{font-size:11px;font-weight:700;line-height:1.35;margin-bottom:4px}
+.art-max{font-size:10px;color:#687b7d;margin-bottom:2px}
+.art-benefit-value{font-size:clamp(14px,1.45vw,18px);font-weight:800;line-height:1.2;overflow-wrap:anywhere;color:#1d343b}
+.art-riders{background:#f6faf6;border:1px solid var(--art-line);border-radius:14px;padding:10px;margin-top:auto}
+.art-riders h4{font-size:12px;margin:0 0 8px;display:flex;align-items:center;gap:7px}
+.art-riders h4:before{content:'◆';color:#238b72;font-size:13px}
+.art-rider-line{font-size:10px;line-height:1.35;display:flex;align-items:flex-start;gap:6px;margin:6px 0;color:#42575a}
+.art-status{width:15px;height:15px;flex:0 0 15px;border-radius:50%;display:grid;place-items:center;background:#21a477;color:white;font-size:10px;font-weight:bold}
+.art-status.off{background:#aeb9b5}
+.art-rider-amount{display:block;color:#203943;font-weight:700;margin:3px 0 0 21px}.art-rider-fee{display:block;color:#53686b;font-size:10px;font-weight:700;margin:2px 0 0 21px}
+.art-total{border-top:1px solid var(--art-line);margin-top:9px;padding-top:8px}
+.art-total small{display:block;font-size:10px;color:#687b7d;font-weight:700;margin-bottom:3px}
+.art-total strong{font-size:16px;overflow-wrap:anywhere}
+.art-period-total{margin-top:7px;padding:8px 9px;border-radius:8px;background:rgba(255,255,255,.72);border:1px solid var(--art-line)}
+.art-period-total small{display:block;font-size:10px;color:#687b7d;font-weight:700;margin-bottom:3px}
+.art-period-total strong{display:block;font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.art-note{border:0;margin:19px 2px 0;padding:0;color:#6c7b7c;font-size:10px;line-height:1.5}
+@media(max-width:900px){.art-pay-grid{gap:8px}.art-pay-card{padding-left:7px;padding-right:7px}.art-term{padding:8px}.art-benefit-name{font-size:10px}}
+@media(max-width:680px){.art-brand{flex-wrap:wrap}.art-pay-grid{grid-template-columns:1fr}.art-pay-card{padding:0 12px 12px}.art-pay-title{font-size:16px}.art-premium strong{font-size:21px}.art-term{padding:11px}.art-benefit-name{font-size:12px}.art-benefit-value{font-size:18px}.art-riders h4{font-size:13px}.art-rider-line{font-size:11px}}
+@media print{body{background:#fff}.tabs,#a{display:none!important}main{max-width:none;padding:0;margin:0}.panel.preview-panel{display:block!important;border:0;box-shadow:none;padding:0}.mdwa-art{border:0}}
+
+
+/* Tombol aksi pada halaman Isi Data, disamakan dengan Plan B dan C. */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.actions button{height:40px;border:0;border-radius:9px;font-weight:bold;cursor:pointer}
+.download{background:#238b78;color:white}.edit{background:#e7f2ed;color:#287b6d}
+@media(max-width:480px){.actions{gap:7px}.actions button{height:40px}}
+/* Tombol aksi Preview Plan; tidak mengubah desain infografik. */
+.preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.preview-actions button{height:42px;border:0;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+.action-download{background:#238b78;color:#fff}
+.action-edit{background:#e8f2ed;color:#287b6d}
+.preview-actions button:disabled{opacity:.6;cursor:wait}
+@media(max-width:480px){.preview-actions{gap:7px}.preview-actions button{height:40px}}
+</style>
+<style id="mdwa-embedded-overrides">
+  header, nav { display:none !important; }
+  body { padding:0 !important; margin:0 !important; }
+  main { margin-top:0 !important; padding-left:10px !important; padding-right:10px !important; }
+</style>
+
+</head><body>
+<header><div class="logo">+</div><div><b>Manulife Dynamic Wealth Assurance</b><small>Sketsa generator infografis · Plan A</small></div></header>
+<nav class="tabs"><button class="tab active" data-tab="a">Isi Data Plan A</button><button class="tab" disabled>Isi Data Plan B</button><button class="tab" disabled>Isi Data Plan C</button><button class="tab" data-tab="preview">Preview Plan</button></nav>
+<main>
+<section class="panel" id="a"><div class="top"><div><h2>Manfaat — Plan A</h2></div></div>
+<div class="premiumbar">
+ <div class="field"><label>Mata Uang</label><div class="currency"><label><input type="radio" name="cur" value="USD" checked><span>USD</span></label><label><input type="radio" name="cur" value="IDR"><span>IDR</span></label></div></div>
+ <div class="field premiumfield"><label>Premi per Tahun</label><div class="premrow"><div class="unit" id="unit">USD</div><input id="premium" inputmode="numeric" placeholder="Masukkan jumlah premi"></div><small class="currency-note">Mata uang mengikuti pilihan USD atau IDR.</small></div>
+</div>
+<div id="payTables" class="pay-grid"></div>
+<footer>Infografik ini hanya sebagai sarana presentasi agen kepada calon/nasabah. Seluruh manfaat, premi, limit, dan ketentuan, mengikuti dokumen resmi polis.</footer>
+<div class="actions"><button type="button" class="download" id="goPreview">Preview Plan</button><button type="button" class="edit" id="clearData">Kosongkan data</button></div>
+</section>
+<section class="panel preview-panel" id="preview" hidden>
+ <div class="mdwa-art">
+  <div class="art-brand"><div class="art-logo">+</div><div><h1>MDWA (Asuransi Dwiguna)</h1></div></div>
+  <h2 class="art-section-title"><span>Masa Pembayaran Premi</span><span class="art-plan-badge" id="artPlanBadge">Plan A</span></h2>
+  <div class="art-pay-grid" id="artPayGrid"></div>
+  <footer class="art-note">Infografik ini hanya sebagai sarana presentasi agen kepada calon/nasabah. Seluruh manfaat, premi, limit, dan ketentuan, mengikuti dokumen resmi polis.</footer>
+ </div>
+ <div class="preview-actions">
+  <button type="button" class="action-download" id="downloadPng">Unduh PNG</button>
+  <button type="button" class="action-edit" id="editData">Edit data</button>
+ </div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+document.getElementById('editData').addEventListener('click',()=>{show('a');window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('downloadPng').addEventListener('click',async()=>{
+ const button=document.getElementById('downloadPng');
+ if(typeof html2canvas!=='function'){alert('Fitur unduh PNG memerlukan koneksi internet. Muat ulang halaman lalu coba kembali.');return;}
+ button.disabled=true;const oldText=button.textContent;button.textContent='Menyiapkan PNG…';
+ try{
+  const target=document.querySelector('#preview .mdwa-art');
+  const canvas=await html2canvas(target,{scale:2,backgroundColor:'#fbfaf6',useCORS:true,logging:false,windowWidth:Math.max(document.documentElement.clientWidth,target.scrollWidth)});
+  const link=document.createElement('a');link.download='MDWA_Plan_'+(document.getElementById('artPlanBadge').textContent.replace(/[^A-Za-z0-9_-]/g,'_'))+'.png';link.href=canvas.toDataURL('image/png');link.click();
+ }catch(error){console.error(error);alert('PNG belum berhasil dibuat. Silakan coba kembali.');}
+ finally{button.disabled=false;button.textContent=oldText;}
+});
+const payTypes=[['Premi Sekaligus','1x'],['5 Tahun','5x'],['10 Tahun','10x']];
+const benefits=['Manfaat Pembayaran Tunai Tahunan','Manfaat Meninggal Dunia Karena Kecelakaan atau Manfaat Ketidakmampuan Total Tetap'];
+const tables=document.getElementById('payTables');
+payTypes.forEach(([title,short],i)=>{
+ let html='<section class="pay" data-paycard="'+short+'"><div class="payhead"><h3>'+title+'</h3><small>'+short+'</small></div><div class="compact-matrix">';
+ html+='<div class="term-head"><b>Masa Pertanggungan<br>20 Tahun</b><b>Masa Pertanggungan<br>30 Tahun</b></div>';
+ benefits.forEach((benefit,j)=>{
+  html+='<div class="benefit-block"><div class="benefit-title">'+benefit+'</div><div class="benefit-inputs">';
+  [20,30].forEach(term=>{html+='<label class="term-input"><span>Maksimal hingga</span><input class="num" inputmode="numeric" placeholder="Angka" data-pay="'+short+'" data-term="'+term+'" data-benefit="'+j+'"></label>';});
+  html+='</div></div>';
+ });
+ html+='</div><div class="riders compact-riders"><h4>Proteksi Tambahan</h4>';
+ html+='<div class="rider-inline alpp-row"><label class="check"><input type="checkbox" class="alpp-check"><span>Advanced Life Protector Plus</span></label><div class="rider-inputs"><label class="mini-field"><span>Uang Pertanggungan</span><input class="num alpp-sum" inputmode="numeric" placeholder="Angka" disabled></label><label class="mini-field"><span>Biaya</span><input class="num alpp-fee" inputmode="numeric" placeholder="Biaya" disabled></label></div></div>';
+ if(i===0){
+  html+='<div class="rider-inline waiver-row"><label class="check locked"><input type="checkbox" disabled><span>Manulife Waiver of Premium Plus</span></label><label class="mini-field waiver-disabled"><span>Biaya</span><input class="waiver-fee" value="Tidak tersedia" disabled></label></div>';
+ }else{
+  html+='<div class="rider-inline waiver-row"><label class="check"><input type="checkbox" class="waiver-check"><span>Manulife Waiver of Premium Plus</span></label><label class="mini-field"><span>Biaya</span><input class="num waiver-fee" inputmode="numeric" placeholder="Centang rider" disabled></label></div>';
+ }
+ html+='</div><div class="total-box"><div><label>Total premi'+(i===0?'':' per tahun')+'</label><output class="pay-total">0</output></div><small>Premi dasar + biaya rider yang dipilih</small></div></section>';
+ tables.insertAdjacentHTML('beforeend',html);
+});
+document.querySelectorAll('.tab:not(:disabled)').forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));
+document.getElementById('goPreview').addEventListener('click',()=>{show('preview');window.scrollTo({top:0,behavior:'smooth'});});
+document.getElementById('clearData').addEventListener('click',()=>{
+ if(!confirm('Kosongkan semua nilai yang sudah diinput?'))return;
+ document.getElementById('premium').value='';
+ document.querySelectorAll('.pay').forEach(card=>{
+  card.querySelectorAll('.num').forEach(el=>el.value='');
+  card.querySelectorAll('.alpp-check,.waiver-check').forEach(el=>el.checked=false);
+  card.querySelectorAll('.alpp-sum,.alpp-fee,.waiver-fee').forEach(el=>el.disabled=true);
+  const total=card.querySelector('.pay-total');if(total)total.textContent='0';
+ });
+ document.querySelectorAll('.pay').forEach(recalc);
+ if(!document.getElementById('preview').hidden)renderPlanAPreview();
+});
+let selectedPlan='A';
+function show(k){if(['a','b','c'].includes(k))selectedPlan=k.toUpperCase();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===k));document.getElementById('a').hidden=k!=='a';document.getElementById('preview').hidden=k!=='preview';if(k==='preview')renderPlanAPreview();}
+function currentCurrency(){return document.querySelector('input[name=cur]:checked')?.value||'USD';}
+function cleanNumber(v){return String(v||'').replace(/\D/g,'');}
+function formatted(v){const d=cleanNumber(v);return d?Number(d).toLocaleString('id-ID'):'—';}
+function previewTermValue(pay,term,benefit){const el=document.querySelector('.num[data-pay="'+pay+'"][data-term="'+term+'"][data-benefit="'+benefit+'"]');return el?el.value:'';}
+function renderPlanAPreview(){
+ document.getElementById('artPlanBadge').textContent='Plan '+selectedPlan;
+ const currency=currentCurrency();
+ const premium=document.getElementById('premium').value||'';
+ const cards=[...document.querySelectorAll('.pay')];
+ const tones=[['#eaf3fa','#c2dbea','#b7d2e4'],['#fff5dc','#eddda9','#e9d69a'],['#edf5e9','#c8dec5','#bdd8bb']];
+ const grid=document.getElementById('artPayGrid');
+ grid.innerHTML=cards.map((card,index)=>{
+  const pay=card.dataset.paycard;
+  const title=card.querySelector('.payhead h3').textContent.trim();
+  const frequency=pay==='1x'?'1x pembayaran':pay+' pembayaran';
+  const alpOn=card.querySelector('.alpp-check')?.checked||false;
+  const waiver=card.querySelector('.waiver-check');
+  const waiverOn=waiver?.checked||false;
+  const alpSum=card.querySelector('.alpp-sum')?.value||'';
+  const alpFee=card.querySelector('.alpp-fee')?.value||'';
+  const waiverFee=card.querySelector('.waiver-fee')?.value||'';
+  const total=card.querySelector('.pay-total')?.textContent||'0';
+  const annualTotal=numeric(document.getElementById('premium'))+(alpOn?numeric(card.querySelector('.alpp-fee')):0)+(waiverOn?numeric(card.querySelector('.waiver-fee')):0);
+  const paymentYears=pay==='5x'?5:pay==='10x'?10:0;
+  const periodTotal=paymentYears? (annualTotal*paymentYears).toLocaleString('id-ID') : '';
+  const terms=[20,30].map(term=>{
+   const cash=previewTermValue(pay,term,0);
+   const death=previewTermValue(pay,term,1);
+   return `<section class="art-term"><h4 class="art-term-title">Masa Pertanggungan — ${term} Tahun</h4>
+    <div class="art-benefit"><div class="art-benefit-name">Manfaat Pembayaran Tunai Tahunan</div><div class="art-max">Maksimal hingga</div><div class="art-benefit-value">${cash?currency+' '+formatted(cash):'—'}</div></div>
+    <div class="art-benefit"><div class="art-benefit-name">Manfaat Meninggal Dunia karena Kecelakaan atau Ketidakmampuan Total Tetap</div><div class="art-max">Maksimal hingga</div><div class="art-benefit-value">${death?currency+' '+formatted(death):'—'}</div></div></section>`;
+  }).join('');
+  const riderA=`<div class="art-rider-line"><span class="art-status ${alpOn?'':'off'}">${alpOn?'✓':'×'}</span><span>Advanced Life Protector Plus</span></div>${alpOn?`${alpSum?`<span class="art-rider-amount">Uang Pertanggungan: ${currency} ${formatted(alpSum)}</span>`:''}<span class="art-rider-fee">Biaya: ${currency} ${formatted(alpFee)}</span>`:''}`;
+  const riderW=`<div class="art-rider-line"><span class="art-status ${waiverOn?'':'off'}">${waiverOn?'✓':'×'}</span><span>Manulife Waiver of Premium Plus${pay==='1x'?' (Tidak Tersedia)':''}</span></div>${waiverOn?`<span class="art-rider-fee">Biaya: ${currency} ${formatted(waiverFee)}</span>`:''}`;
+  const premiumLabel=pay==='1x'?'PREMI SEKALIGUS':'PREMI per TAHUN';
+  return `<article class="art-pay-card" style="--art-bg:${tones[index][0]};--art-line:${tones[index][1]};--art-band:${tones[index][2]}">
+   <h3 class="art-pay-title">${title}</h3><div class="art-pay-frequency">${frequency}</div>
+   <div class="art-premium"><small>${premiumLabel}</small><strong>${currency} ${formatted(premium)}</strong></div>
+   ${terms}
+   <section class="art-riders"><h4>Proteksi Tambahan</h4>${riderA}${riderW}</section>
+   <div class="art-total"><small>TOTAL PREMI ${pay==='1x'?'SEKALIGUS':'PER TAHUN'}</small><strong>${currency} ${total}</strong></div>
+   ${paymentYears?`<div class="art-period-total"><small>TOTAL PREMI SELAMA ${paymentYears} TAHUN</small><strong>${currency} ${periodTotal}</strong></div>`:''}
+  </article>`;
+ }).join('');
+}
+document.querySelectorAll('.pay').forEach(card=>{
+ const alpp=card.querySelector('.alpp-check'), alppSum=card.querySelector('.alpp-sum'), alppFee=card.querySelector('.alpp-fee');
+ alpp.addEventListener('change',()=>{const on=alpp.checked;[alppSum,alppFee].forEach(el=>{el.disabled=!on;if(!on)el.value='';});recalc(card);if(!document.getElementById('preview').hidden)renderPlanAPreview();});
+ const waiver=card.querySelector('.waiver-check'), waiverFee=card.querySelector('.waiver-fee');
+ if(waiver)waiver.addEventListener('change',()=>{waiverFee.disabled=!waiver.checked;if(!waiver.checked)waiverFee.value='';recalc(card);if(!document.getElementById('preview').hidden)renderPlanAPreview();});
+ card.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{recalc(card);if(!document.getElementById('preview').hidden)renderPlanAPreview();}));
+});
+function numeric(el){return Number((el.value||'').replace(/\./g,'').replace(/[^0-9]/g,''))||0;}
+function recalc(card){const premium=numeric(document.getElementById('premium'));const alpp=card.querySelector('.alpp-check').checked?numeric(card.querySelector('.alpp-fee')):0;const waiver=card.querySelector('.waiver-check')?.checked?numeric(card.querySelector('.waiver-fee')):0;const total=premium+alpp+waiver;card.querySelector('.pay-total').textContent=total.toLocaleString('id-ID');}
+document.getElementById('premium').addEventListener('input',()=>{document.querySelectorAll('.pay').forEach(recalc);if(!document.getElementById('preview').hidden)renderPlanAPreview();});
+function fmt(el){let d=el.value.replace(/\D/g,'');el.value=d.replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+document.querySelectorAll('.num,#premium').forEach(el=>el.addEventListener('input',()=>fmt(el)));
+document.querySelectorAll('input[name="cur"]').forEach(el=>el.addEventListener('change',()=>{document.getElementById('unit').textContent=el.value;}));
+show('a');
+</script>
+<script>
+(() => {
+  const sendHeight = () => parent.postMessage({
+    type: 'mdwa-embedded-height',
+    height: Math.max(document.documentElement.scrollHeight, document.body ? document.body.scrollHeight : 0)
+  }, '*');
+  window.addEventListener('load', () => setTimeout(sendHeight, 120));
+  window.addEventListener('resize', () => setTimeout(sendHeight, 80));
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => setTimeout(sendHeight, 60)).observe(document.documentElement);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(() => setTimeout(sendHeight, 60)).observe(document.body, {
+      childList:true, subtree:true, attributes:true, characterData:true
+    });
+  }
+})();
+</script>
+
+
+<script>
+// Notify the outer MDWA application when this embedded Plan changes view.
+document.addEventListener('click', function(event) {
+  const control = event.target.closest('#goPreview, #editData, #editPreview');
+  if (!control || !window.parent || window.parent === window) return;
+  const mode = control.id === 'goPreview' ? 'preview' : 'input';
+  window.parent.postMessage({ type: 'mdwa-navigate', plan: 'A', mode }, '*');
+}, true);
+</script>
+</body></html>
