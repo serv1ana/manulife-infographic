@@ -4,47 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#123b35">
-<title>Infographic Generator</title>
+<title>Manulife Infographic Generator</title>
 <style>
-:root{--green:#123b35;--green2:#1d5a4e;--ink:#20332f;--muted:#687873;--line:#dce7e2;--paper:#f5f8f6}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
-header{background:var(--green);color:#fff;padding:19px 22px}
-.head{max-width:1080px;margin:auto;font-size:20px;font-weight:700;letter-spacing:.25px}
-main{max-width:1080px;margin:0 auto;padding:38px 22px 52px}
+:root{--green:#123b35;--green2:#1d5a4e;--mint:#e8f3ee;--ink:#20332f;--muted:#687873;--line:#dce7e2;--paper:#f5f8f6}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:var(--green);color:#fff;padding:18px 22px}.head{max-width:1080px;margin:auto;display:flex;align-items:center;gap:12px}
+.mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#dcefe6;color:var(--green);font-weight:800;font-size:22px}
+.brand{font-size:17px;font-weight:700}.sub{margin-top:3px;font-size:12px;color:#d2e2dc}
+main{max-width:1080px;margin:auto;padding:42px 22px 56px}.eyebrow{color:var(--green2);text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:700;margin-bottom:10px}
+h1{font-size:clamp(27px,5vw,39px);line-height:1.15;margin:0 0 12px;color:var(--green)}
+.intro p{max-width:620px;margin:0;color:var(--muted);line-height:1.6;font-size:15px}
+.section{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:30px 0 14px}.section h2{font-size:17px;margin:0}.section span{color:var(--muted);font-size:12px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 18px rgba(25,62,51,.045)}
-h2{margin:0;font-size:22px;color:var(--green)}
-.action{display:flex;justify-content:flex-end;margin-top:24px}
-a{display:inline-block;text-decoration:none;background:var(--green);color:#fff;padding:12px 16px;border-radius:9px;font-size:13px;font-weight:700}
-a:hover{background:var(--green2)}
-a.disabled{background:#e7ece9;color:#7a8781;cursor:default}
-@media(max-width:760px){
- main{padding:24px 16px 36px}
- .grid{grid-template-columns:1fr;gap:12px}
- .card{min-height:120px;padding:20px}
- header{padding:17px 16px}
- .head{font-size:18px}
-}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;min-height:218px;display:flex;flex-direction:column;box-shadow:0 5px 18px rgba(25,62,51,.045)}
+.ico{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--mint);color:var(--green2);font-size:23px;margin-bottom:17px}
+.card h3{margin:0 0 7px;font-size:19px;color:var(--green)}.card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}
+.bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.status{border-radius:20px;padding:6px 9px;font-size:11px;font-weight:700;background:#e7f4eb;color:#27633c;white-space:nowrap}
+.soon{background:#f1f3f2;color:#707c77}
+.link{display:inline-block;text-decoration:none;background:var(--green);color:#fff;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:700;white-space:nowrap}
+.link:hover{background:var(--green2)}.disabled{background:#e7ece9;color:#7a8781}
+.note{margin-top:26px;border-left:3px solid #9bbcaf;padding:11px 14px;color:var(--muted);background:#eef4f0;border-radius:0 9px 9px 0;font-size:12px;line-height:1.55}
+footer{border-top:1px solid var(--line);padding:18px 22px;text-align:center;color:var(--muted);font-size:11px}
+@media(max-width:760px){main{padding:30px 16px 42px}.grid{grid-template-columns:1fr;gap:12px}.card{min-height:0;padding:18px}.ico{margin-bottom:12px}.section{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<header><div class="head">INFOGRAPHIC GENERATOR</div></header>
+<header><div class="head"><div class="mark">+</div><div><div class="brand">MANULIFE INFOGRAPHIC GENERATOR</div><div class="sub">Portal alat bantu presentasi produk</div></div></div></header>
 <main>
-<section class="grid" aria-label="Daftar generator">
- <article class="card">
-  <h2>MiUHC</h2>
-  <div class="action"><a href="MiUHC.html">Buka generator ↗</a></div>
- </article>
- <article class="card">
-  <h2>MDWA</h2>
-  <div class="action"><a href="MDWA.html">Buka generator ↗</a></div>
- </article>
- <article class="card">
-  <h2>MDLA</h2>
-  <div class="action"><a class="disabled" aria-disabled="true">Segera hadir</a></div>
- </article>
+<section class="intro"><div class="eyebrow">Product presentation tools</div><h1>Pilih generator infografik</h1><p>Gunakan halaman generator sesuai produk yang ingin dipresentasikan. Setiap produk memiliki format dan pengaturan infografik tersendiri.</p></section>
+<div class="section"><h2>Daftar produk</h2><span>Halaman generator</span></div>
+<section class="grid" aria-label="Daftar generator produk">
+<article class="card"><div class="ico" aria-hidden="true">♡</div><h3>MiUHC</h3><p>Generator infografik untuk produk asuransi kesehatan MiUHC.</p><div class="bottom"><span class="status">Tersedia</span><a class="link" href="MiUHC.html">Buka generator ↗</a></div></article>
+<article class="card"><div class="ico" aria-hidden="true">◇</div><h3>MDWA</h3><p>Halaman generator khusus produk MDWA.</p><div class="bottom"><span class="status">Tersedia</span><a class="link" href="MDWA.html">Buka generator ↗</a></div></article>
+<article class="card"><div class="ico" aria-hidden="true">✧</div><h3>MyHeritage</h3><p>Generator infografik untuk perbandingan manfaat MyHeritage dalam IDR dan USD.</p><div class="bottom"><span class="status">Tersedia</span><a class="link" href="MyHeritage.html">Buka generator ↗</a></div></article>
+<article class="card"><div class="ico" aria-hidden="true">▤</div><h3>MDLA</h3><p>Halaman generator khusus produk MDLA.</p><div class="bottom"><span class="status soon">Dalam persiapan</span><span class="link disabled">Segera hadir</span></div></article>
 </section>
+<div class="note">Catatan: Infografik yang dihasilkan merupakan sarana presentasi. Manfaat, premi, limit, dan ketentuan produk tetap mengacu pada dokumen resmi polis.</div>
 </main>
+<footer>Manulife Infographic Generator · Portal alat bantu presentasi</footer>
 </body>
 </html>
