@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f2">
+<title>MyHeritage Infografis</title>
+<style>
+:root{--ink:#203743;--muted:#607078;--line:#dfe8e3;--green:#217c70;--paper:#f2f5f3}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+body{overflow:hidden}
+header{height:68px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header strong{font-size:18px}
+.home-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:9px;background:#e7f2ed;color:#27675e;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+nav{height:52px;display:flex;gap:8px;padding:7px 12px;background:var(--paper)}
+nav button{flex:1;border:1px solid #d7e3dd;border-radius:12px;padding:10px;background:#fff;color:#36534b;font-weight:700}
+nav button.active{background:#267d72;color:#fff;border-color:#267d72}
+main{height:calc(100dvh - 68px);max-width:1440px;margin:auto;padding:10px;display:flex;gap:14px;min-height:0}
+.pane{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#formPane{width:390px;flex:0 0 390px}
+#previewPane{flex:1;min-width:0}
+.panel{background:#fff;border:1px solid #dfe8e3;border-radius:14px;padding:12px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px}
+.hint{font-size:11px;color:#6a797b;line-height:1.45;margin:0 0 10px}
+.locked-card{background:#fbfcfb;border:1px solid #e3ece8;border-radius:12px;padding:11px;margin:9px 0}
+.cardhead{font-size:13px;font-weight:700;margin-bottom:9px}
+label{display:block;font-size:12px;font-weight:700;color:#52656b;margin:0 0 5px}
+.not-guaranteed{display:block;margin-top:3px;color:#94621f;font-size:10px;font-weight:700;line-height:1.2}
+input{width:100%;padding:10px 11px;border:1px solid #d6e1dd;border-radius:10px;font:16px -apple-system,BlinkMacSystemFont,sans-serif;color:#203743;background:#fff;min-height:42px;min-width:0}
+input:focus{outline:2px solid #b8dcd3;outline-offset:1px}
+input[readonly]{background:#f1f6f3;color:#27675e;font-weight:700}
+.field{margin-bottom:9px}
+.inline-value{display:flex;align-items:center;gap:6px;min-width:0}
+.prefix{font-size:13px;font-weight:700;color:#52656b;white-space:nowrap}
+.inline-value input{min-width:0;flex:1}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1}
+button{cursor:pointer;border:0;border-radius:10px;padding:11px 14px;font-size:13px;font-weight:700}
+.primary{background:#217c70;color:white}
+.secondary{background:#e7f2ed;color:#27675e}
+.canvaswrap{background:#fff;border:1px solid #e3e9e4;border-radius:12px;padding:7px;overflow-x:auto}
+canvas{display:block;width:100%;height:auto}
+#previewPane .canvaswrap{max-width:100%;margin:0 auto}
+@media(max-width:899px){
+ body{overflow:hidden}
+ header{height:60px;min-height:60px;padding:8px 10px;gap:8px}
+ header strong{font-size:clamp(13px,3.8vw,16px);line-height:1.2;min-width:0}
+ .home-link{padding:8px 9px;font-size:11px;flex:0 0 auto}
+ nav{display:flex;height:48px;padding:6px 10px;gap:7px}
+ nav button{padding:9px 8px;font-size:12px}
+ main{height:calc(100dvh - 108px);display:block;padding:8px;min-height:0}
+ .pane{height:100%;padding:10px;border-radius:13px}
+ #formPane,#previewPane{width:100%;display:none}
+ #formPane.active,#previewPane.active{display:block}
+ .panel{padding:10px;margin-bottom:10px}
+ .locked-card{padding:10px;margin:8px 0}
+ .actions button{min-height:42px}
+ #previewPane .canvaswrap{width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+ #previewPane canvas{width:1200px;max-width:none;height:auto}
+}
+@media(max-width:380px){
+ header strong{font-size:12px}
+ .home-link{font-size:10px;padding:7px 8px}
+ nav button{font-size:11px}
+}
+@media(min-width:900px){nav{display:none}main{height:calc(100dvh - 68px)}#formPane{display:block}#previewPane{display:block}}
+</style>
+</head>
+<body>
+<header><strong>MyHeritage · Infographic Generator</strong><a class="home-link" href="index.html">← Homepage</a></header>
+<nav><button id="tabForm" class="active" type="button">1. Isi Data</button><button id="tabPreview" type="button">2. Preview</button></nav>
+<main>
+<section id="formPane" class="pane active">
+ <div class="panel">
+  <h2>Data tertanggung</h2>
+  <div class="locked-card">
+   <div class="field" style="margin-bottom:0"><label for="age">Usia tertanggung</label><input id="age" type="number" min="0" max="119" placeholder="Usia"></div>
+  </div>
+ </div>
+ <div class="panel">
+  <h2>Premi dan manfaat perbandingan</h2>
+  <div id="inputCards"></div>
+ </div>
+ <div class="panel"><div class="actions"><button class="primary" id="toPreview" type="button">Preview Plan</button><button class="secondary" id="reset" type="button">Kosongkan Data</button></div></div>
+</section>
+<section id="previewPane" class="pane">
+ <div class="panel">
+  <div class="canvaswrap"><canvas id="art" width="1200" height="1100"></canvas></div>
+  <div class="actions" style="margin-top:12px"><button class="primary" id="download" type="button">Unduh PNG</button><button class="secondary" id="editAgain" type="button">Edit data</button></div>
+ </div>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),C=$('art'),ctx=C.getContext('2d');
+const variants=[
+ {id:'idr1',currency:'IDR',pay:'1x Bayar',title:'IDR · Premi Sekaligus',symbol:'Rp',color:'#e8f1fa',head:'#b8d2e3',fixed90:'Rp20.000.000',prefix:'i1'},
+ {id:'idr5',currency:'IDR',pay:'5 Tahun',title:'IDR · Premi 5 Tahun',symbol:'Rp',color:'#fff4d8',head:'#e5d49b',fixed90:'Rp20.000.000',prefix:'i5'},
+ {id:'usd1',currency:'USD',pay:'1x Bayar',title:'USD · Premi Sekaligus',symbol:'US$',color:'#eaf5ed',head:'#bed8c1',fixed90:'US$2.000',prefix:'u1'},
+ {id:'usd5',currency:'USD',pay:'5 Tahun',title:'USD · Premi 5 Tahun',symbol:'US$',color:'#f4eefa',head:'#d8c5e5',fixed90:'US$2.000',prefix:'u5'}
+];
+const benefits=[
+ ['Dana Mapan','Dana Mapan'],
+ ['Manfaat Pembayaran Tunai (tahunan)','Pembayaran Tunai'],
+ ['Tambahan Pembayaran Tunai','Tambahan Pembayaran Tunai'],
+ ['Nilai Tunai','Nilai Tunai'],
+ ['Tambahan Nilai Tunai','Tambahan Nilai Tunai']
+];
+function buildInputs(){
+ $('inputCards').innerHTML=variants.map(v=>`
+ <div class="locked-card">
+  <div class="cardhead">${v.title}</div>
+  <div class="field"><label for="${v.prefix}Premium">${v.pay==='1x Bayar'?'Premi (1x Bayar)':'Premi per Tahun'}</label><div class="inline-value"><span class="prefix">${v.symbol}</span><input id="${v.prefix}Premium" class="number" inputmode="numeric" placeholder=""></div></div>
+  ${benefits.map((b,i)=>`<div class="field"><label for="${v.prefix}B${i}">${b[0]}</label><div class="inline-value"><span class="prefix">${v.symbol}</span><input id="${v.prefix}B${i}" class="number" inputmode="numeric" placeholder=""></div></div>`).join('')}
+ </div>`).join('');
+}
+const fmt=value=>{const digits=String(value??'').replace(/\D/g,'');return digits?Number(digits).toLocaleString('id-ID'):''};
+const raw=id=>Number(String($(id).value||'').replace(/\./g,'').replace(/\D/g,''))||0;
+const money=(n,sym)=>n?sym+fmt(n):'—';
+function getData(){
+ const age=$('age').value===''?null:Number($('age').value);
+ const valid=age!==null&&Number.isInteger(age)&&age>=0&&age<=119;
+ return {age:valid?age:null,coverage:valid?120-age:null,cards:variants.map(v=>{
+  const premium=raw(v.prefix+'Premium'),vals=benefits.map((_,i)=>raw(v.prefix+'B'+i));
+  const cashTotal=vals[1]+vals[2],maturity=vals[3]+vals[4];
+  return {...v,premium,total:v.pay==='5 Tahun'?premium*5:premium,accidentBefore90:premium,vals,cashTotal,maturity};
+ })};
+}
+function updateForm(d){/* Masa pertanggungan dihitung otomatis dan hanya ditampilkan pada preview. */}
+function attachNumberFormatting(){
+ document.querySelectorAll('input.number').forEach(el=>el.addEventListener('input',()=>{
+  const start=el.selectionStart,old=el.value,before=old.slice(0,start).replace(/\D/g,'').length;
+  el.value=fmt(old);let pos=0,count=0;while(pos<el.value.length&&count<before){if(/\d/.test(el.value[pos]))count++;pos++}
+  el.setSelectionRange(pos,pos);draw();
+ }));
+}
+function rr(x,y,w,h,r,fill,stroke){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.5;ctx.stroke()}}
+function fit(text,max,font){ctx.font=font;let s=String(text);while(s.length>3&&ctx.measureText(s).width>max)s=s.slice(0,-2)+'…';return s}
+function draw(){
+ const d=getData(),w=1200,margin=24,cardGap=16,cardW=(w-margin*2-cardGap*3)/4;
+ const top=232,cardH=790,footer=top+cardH+48;
+ const disclaimer='Infografis ini hanya sebagai sarana presentasi. Nilai manfaat mengikuti RIPLAY Personal dan dokumen resmi polis.';
+ ctx.font='16px Arial';const words=disclaimer.split(/\s+/);let lines=[],line='';
+ words.forEach(word=>{const test=line?line+' '+word:word;if(ctx.measureText(test).width>w-48&&line){lines.push(line);line=word}else line=test});if(line)lines.push(line);
+ C.width=w;C.height=footer+30+lines.length*24+25;ctx.fillStyle='#fbfaf6';ctx.fillRect(0,0,w,C.height);
+
+ rr(24,22,48,48,24,'#dff1eb');ctx.fillStyle='#288477';ctx.font='bold 38px Arial';ctx.textAlign='center';ctx.fillText('+',48,59);
+ ctx.fillStyle='#203743';ctx.font='bold 38px Arial';ctx.textAlign='left';ctx.fillText('MyHeritage (Asuransi Dwiguna)',88,58);
+
+ rr(24,100,w-48,82,18,'#eaf8f5','#b9d9d2');
+ const summary=[['Usia Tertanggung',d.age===null?'—':d.age+' tahun'],['Masa Pertanggungan',d.coverage===null?'—':d.coverage+' tahun']];
+ summary.forEach((it,i)=>{const x=80+i*530;rr(x,122,38,38,19,'#fff','#c6ddd7');ctx.fillStyle='#44877e';ctx.font='bold 20px Arial';ctx.textAlign='center';ctx.fillText(i===0?'◉':'⌂',x+19,148);ctx.textAlign='left';ctx.fillStyle='#1e3039';ctx.font='bold 16px Arial';ctx.fillText(it[0],x+52,138);ctx.fillStyle='#52636a';ctx.font='16px Arial';ctx.fillText(it[1],x+52,160)});
+ ctx.textAlign='center';ctx.fillStyle='#203743';ctx.font='bold 25px Arial';ctx.fillText('Ringkasan Manfaat',w/2,216);
+
+ d.cards.forEach((p,i)=>{
+  const x=margin+i*(cardW+cardGap),y=top;
+  rr(x,y,cardW,cardH,18,p.color,p.head);rr(x+9,y-8,cardW-18,38,18,p.head);
+  ctx.textAlign='center';ctx.fillStyle='#203743';ctx.font='bold 17px Arial';ctx.fillText(p.title,x+cardW/2,y+17);
+  ctx.textAlign='left';const lx=x+16,available=cardW-32;
+  ctx.fillStyle='#68777a';ctx.font='bold 12px Arial';ctx.fillText(p.pay==='1x Bayar'?'PREMI SEKALIGUS':'PREMI PER TAHUN',lx,y+62);
+  ctx.fillStyle='#203743';ctx.font='bold 23px Arial';ctx.fillText(fit(money(p.premium,p.symbol),available,'bold 23px Arial'),lx,y+94);
+  ctx.strokeStyle=p.head;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(lx,y+112);ctx.lineTo(x+cardW-16,y+112);ctx.stroke();
+  const entries=[
+   ['TOTAL BAYAR PREMI',money(p.total,p.symbol)],
+   ['MANFAAT KECELAKAAN SEBELUM USIA 90 TAHUN',money(p.accidentBefore90,p.symbol)],
+   ['MANFAAT KECELAKAAN USIA 90 TAHUN+',p.fixed90],
+   ['DANA MAPAN',money(p.vals[0],p.symbol)],
+   ['PEMBAYARAN TUNAI (TAHUNAN)',money(p.vals[1],p.symbol)],
+   ['TAMBAHAN PEMBAYARAN TUNAI*',money(p.vals[2],p.symbol)],
+   ['TOTAL PEMBAYARAN TUNAI',money(p.cashTotal,p.symbol)],
+   ['NILAI TUNAI',money(p.vals[3],p.symbol)],
+   ['TAMBAHAN NILAI TUNAI*',money(p.vals[4],p.symbol)],
+   ['MANFAAT AKHIR MASA PERTANGGUNGAN',money(p.maturity,p.symbol)]
+  ];
+  entries.forEach((it,j)=>{
+   const yy=y+145+j*59,notGuaranteed=j===5||j===8;
+   ctx.fillStyle='#627276';ctx.font='bold 10px Arial';ctx.fillText(it[0],lx,yy);
+   if(notGuaranteed){
+    ctx.fillStyle='#94621f';ctx.font='bold 9px Arial';ctx.fillText('NILAI TIDAK DIJAMIN',lx,yy+13);
+   }
+   ctx.fillStyle='#203743';ctx.font='bold 18px Arial';ctx.fillText(fit(it[1],available,'bold 18px Arial'),lx,yy+(notGuaranteed?36:25));
+   if(j===2||j===6){ctx.strokeStyle=p.head;ctx.beginPath();ctx.moveTo(lx,yy+38);ctx.lineTo(x+cardW-16,yy+38);ctx.stroke()}
+  });
+ });
+ ctx.textAlign='left';ctx.fillStyle='#607078';ctx.font='bold 14px Arial';ctx.fillText('CATATAN:',24,footer);
+ ctx.font='14px Arial';lines.forEach((t,i)=>ctx.fillText(t,24,footer+24+i*24));
+}
+function show(which){const f=which==='form';$('formPane').classList.toggle('active',f);$('previewPane').classList.toggle('active',!f);$('tabForm').classList.toggle('active',f);$('tabPreview').classList.toggle('active',!f);if(!f)draw()}
+$('toPreview').onclick=()=>show('preview');$('tabForm').onclick=()=>show('form');$('tabPreview').onclick=()=>show('preview');$('editAgain').onclick=()=>show('form');
+document.querySelectorAll('input').forEach(el=>el.addEventListener('input',()=>{updateForm(getData());draw()}));
+$('reset').onclick=()=>{document.querySelectorAll('input').forEach(el=>el.value='');updateForm(getData());draw()};
+$('download').onclick=()=>{draw();C.toBlob(blob=>{if(!blob){alert('PNG tidak dapat dibuat di browser ini.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='myheritage-infografis.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)},'image/png')};
+buildInputs();attachNumberFormatting();updateForm(getData());draw();
+})();
+</script>
+</body></html>
