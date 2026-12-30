@@ -681,7 +681,11 @@ document.addEventListener('input',e=>{
 function renderPreview(){
  updateTotals();
  const grid=$('#artGrid');
- grid.innerHTML=$$('.pay').map(card=>{
+ grid.innerHTML=$$('.pay').filter(card=>{
+  const hasValue=[...card.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]),select,textarea')].some(el=>String(el.value||'').trim()!=='');
+  const hasSelection=[...card.querySelectorAll('input[type="checkbox"],input[type="radio"]')].some(el=>el.checked);
+  return hasValue||hasSelection;
+ }).map(card=>{
   const id=card.dataset.pay,def=payDefs.find(x=>x.id===id);
   const alppOn=card.querySelector('.alpp-check').checked,waiverOn=card.querySelector('.waiver-check').checked;
   const alppSum=card.querySelector('.alpp-sum').value,alppFee=card.querySelector('.alpp-fee').value,waiverFee=card.querySelector('.waiver-fee').value;
