@@ -244,7 +244,11 @@ function renderPlanAPreview(){
  const cards=[...document.querySelectorAll('.pay')];
  const tones=[['#eaf3fa','#c2dbea','#b7d2e4'],['#fff5dc','#eddda9','#e9d69a'],['#edf5e9','#c8dec5','#bdd8bb']];
  const grid=document.getElementById('artPayGrid');
- grid.innerHTML=cards.map((card,index)=>{
+ grid.innerHTML=cards.filter(card=>{
+  const hasValue=[...card.querySelectorAll('input:not([type="checkbox"]):not([type="radio"]),select,textarea')].some(el=>String(el.value||'').trim()!=='');
+  const hasSelection=[...card.querySelectorAll('input[type="checkbox"],input[type="radio"]')].some(el=>el.checked);
+  return hasValue||hasSelection;
+ }).map((card,index)=>{
   const pay=card.dataset.paycard;
   const title=card.querySelector('.payhead h3').textContent.trim();
   const frequency=pay==='1x'?'1x pembayaran':pay+' pembayaran';
