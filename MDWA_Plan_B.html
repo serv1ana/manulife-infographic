@@ -686,10 +686,10 @@ function renderPreview(){
    <div class="art-frequency">${def.short} pembayaran</div>
    <div class="art-premium"><small>${id==='once'?'PREMI SEKALIGUS':'PREMI per TAHUN'}</small><strong>${$('#basePremium').value?money($('#basePremium').value):currency()+' —'}</strong></div>
    ${terms}
-   <div class="art-riders"><h4>◆ Proteksi Tambahan</h4>
-    <div class="art-rider ${alppOn?'':'off'}"><span class="dot">${alppOn?'✓':'×'}</span><div><b>Advanced Life Protector Plus</b>${alppOn?`<div>Uang Pertanggungan: ${alppSum?money(alppSum):'—'}</div><div class="art-fee">Biaya: ${alppFee?money(alppFee):'—'}</div>`:''}</div></div>
-    <div class="art-rider ${waiverOn?'':'off'}"><span class="dot">${waiverOn?'✓':'×'}</span><div><b>Manulife Waiver of Premium Plus</b>${waiverOn?`<div class="art-fee">Biaya: ${waiverFee?money(waiverFee):'—'}</div>`:''}</div></div>
-   </div>
+   ${(alppOn||waiverOn)?`<div class="art-riders"><h4>◆ Proteksi Tambahan</h4>
+    ${alppOn?`<div class="art-rider"><span class="dot">✓</span><div><b>Advanced Life Protector Plus</b>${alppSum?`<div>Uang Pertanggungan: ${money(alppSum)}</div>`:''}<div class="art-fee">Biaya: ${alppFee?money(alppFee):'—'}</div></div></div>`:''}
+    ${waiverOn?`<div class="art-rider"><span class="dot">✓</span><div><b>Manulife Waiver of Premium Plus</b><div class="art-fee">Biaya: ${waiverFee?money(waiverFee):'—'}</div></div></div>`:''}
+   </div>`:''}
    <div class="art-total"><small>${id==='once'?'TOTAL PREMI SEKALIGUS':'TOTAL PREMI PER TAHUN'}</small><strong>${annual}</strong></div>
    ${period?`<div class="art-grand"><small>TOTAL PREMI SELAMA ${id==='five'?5:10} TAHUN</small><strong>${period}</strong></div>`:''}
   </article>`;
