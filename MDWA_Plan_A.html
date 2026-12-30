@@ -276,7 +276,7 @@ function renderPlanAPreview(){
    <h3 class="art-pay-title">${title}</h3><div class="art-pay-frequency">${frequency}</div>
    <div class="art-premium"><small>${premiumLabel}</small><strong>${currency} ${formatted(premium)}</strong></div>
    ${terms}
-   <section class="art-riders"><h4>Proteksi Tambahan</h4>${riderA}${riderW}</section>
+   ${(alpOn||waiverOn)?`<section class="art-riders"><h4>Proteksi Tambahan</h4>${alpOn?riderA:''}${waiverOn?riderW:''}</section>`:''}
    <div class="art-total"><small>TOTAL PREMI ${pay==='1x'?'SEKALIGUS':'PER TAHUN'}</small><strong>${currency} ${total}</strong></div>
    ${paymentYears?`<div class="art-period-total"><small>TOTAL PREMI SELAMA ${paymentYears} TAHUN</small><strong>${currency} ${periodTotal}</strong></div>`:''}
   </article>`;
